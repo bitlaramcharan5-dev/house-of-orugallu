@@ -10,7 +10,7 @@
 <meta name="description" content="House of Orugallu, Hanamkonda. Lakeside Telangana kitchen and bar: gongura, natu kodi, dum biryani, tandoor and a full bar. Open 12 noon to 2 AM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#f3e9d2;
@@ -176,6 +176,19 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 }
 img.mark{display:block;object-fit:cover}
 img.cm{display:block;object-fit:cover}
+@media(max-width:900px){
+.nav{inset:8px 0 auto}
+.nav .bar{gap:10px;padding:6px 8px 6px 6px}
+.logo .mark{width:34px;height:34px}
+.logo .nm{font-size:12px}
+.nav .btn{padding:10px 14px;font-size:10px;letter-spacing:.1em}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -3vw 18px;padding:4px 3vw 12px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;flex:0 0 auto}
+.set h2{font-size:clamp(38px,11vw,64px)}
+.pagehead{padding:130px 4vw 36px}
+.pagehead h1{font-size:clamp(36px,10vw,64px)}
+}
 .nextpg{display:flex;justify-content:center;padding:44px 4vw 54px}
 .nextpg a{display:inline-flex;align-items:center;gap:10px;font-family:var(--anton);font-size:20px;letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:16px 30px;box-shadow:0 6px 0 var(--ink);text-decoration:none}
 .nextpg a:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
@@ -388,6 +401,39 @@ html.snap .bookstage{height:auto!important}
 html.snap{scroll-behavior:auto}
 html.tail .set,html.tail .kitchen,html.tail .strips{display:none}
 html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html.bkonly .strips,html.bkonly .reel,html.bkonly .offers,html.bkonly .wipe,html.bkonly .moods,html.bkonly .booking,html.bkonly .visit,html.bkonly footer,html.bkonly .nav{display:none}
+
+/* Royal wine theme */
+:root{--wine:#430c17;--wine2:#551021;--gold:#d9a441;--red:#8f1a30}
+h1,h2,h3{font-family:'Playfair Display',serif!important}
+body{background:var(--wine);color:var(--cream)}
+.hero,.set,.combos,.strips,.reel,.offers,.book,.booking,.visit,.pagehead{background:var(--wine)}
+.moods{background:var(--wine2)}
+footer{background:#380a13}
+.set,.reel,.book,.moods,.visit,.ticker,.pagehead{border-color:#2b070f}
+.hero h1,.pagehead h1,.set h2,.book h2{color:var(--cream);text-shadow:none}
+.hero .kick,.pagehead .kick,.set .kick,.combos .kick,.book .kick,.moods .kick{color:var(--gold)}
+.kick.tagline{font-family:'Playfair Display',serif!important;font-style:italic;text-transform:none;letter-spacing:.04em;font-size:17px;font-weight:600}
+.hero .desc,.pagehead p,.set .head p{color:var(--cream)}
+.dishrow{border-color:rgba(243,233,210,.2)}
+.dishrow .nm b{color:var(--cream)}
+.dishrow .nm span{color:#d8c3a8}
+.dishrow .pr{color:var(--gold)}
+.ticker{background:var(--wine2)}
+.ticker span{color:var(--cream)}
+.reel .ribbon text{fill:var(--gold)}
+.ocard{border-color:var(--gold)}
+.visit,.booking{color:var(--cream)}
+.tarc text{fill:var(--gold)}
+.hhint{color:rgba(243,233,210,.75)}
+.strips h2,.strips .sub{color:var(--cream)}
+.strips .sub{color:#d8c3a8}
+.set .grid>*,.visit .grid>*,.booking .wrap>*{min-width:0}
+.nav .logo .nm{color:var(--ink)}
+.nav .links a{color:var(--ink)}
+.nav .links a.act{color:var(--red)}
+.chips button,.chips2 button{color:var(--ink)}
+.mi .nm{color:var(--ink)}
+.tab{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -418,7 +464,7 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
     <div class="head">
       <div>
         <div class="kick">Set your own table</div>
-        <p style="font-weight:600;color:var(--brown);max-width:44ch;margin-top:8px">Tap a dish to add it to your table. Send the list on WhatsApp and it lands before you do.</p>
+        <p style="font-weight:600;color:#f3e9d2;max-width:44ch;margin-top:8px">Tap a dish to add it to your table. Send the list on WhatsApp and it lands before you do.</p>
       </div>
       <h2 class="anton">Set your<br>own table</h2>
     </div>
@@ -442,7 +488,7 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
 
 <section class="kitchen" id="kitchen">
   <div class="kb">
-    <img src="table.jpg" alt="A full table of dishes by the window, the lake behind">
+    <img src="strip-spread.jpg" alt="A full spread of Orugallu dishes">
     <div class="wrap">
       <div class="kick" style="color:var(--yellow)">The kitchen</div>
       <h2 class="anton">Bold spice, slow dum, <em>honest fire.</em></h2>
@@ -480,7 +526,7 @@ if(location.search.includes("tail"))document.documentElement.classList.add("tail
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const INR=n=>"₹"+n.toLocaleString("en-IN");
 const WA="https://wa.me/917799446403?text=";
-const PHOTOS=["biryani.jpg","starter.jpg","curry.jpg","kebab-bowl.jpg","kebab-platter.jpg","table.jpg"];
+const PHOTOS=["biryani.jpg","starter.jpg","curry.jpg","kebab-bowl.jpg","kebab-platter.jpg"];
 
 /* open now */
 (function(){if(!$("#openPill"))return;const h=new Date().getHours()+new Date().getMinutes()/60;const open=h>=12||h<2;
@@ -596,7 +642,7 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
 /* strips */
 (function(){
   if(!$("#stripRow"))return;
-  const data=[["hero.jpg","The dining room"],["table.jpg","Table by the window"],["kebab-platter.jpg","Kebab platter"],["biryani.jpg","Dum biryani"],["starter.jpg","Starters"],["curry.jpg","Curry & naan"],["kebab-bowl.jpg","Kebab bowl"],["sign.jpg","The sign"]];
+  const data=[["hero.jpg","The dining room"],["strip-spread.jpg","The full spread"],["kebab-platter.jpg","Kebab platter"],["biryani.jpg","Dum biryani"],["starter.jpg","Starters"],["curry.jpg","Curry & naan"],["kebab-bowl.jpg","Kebab bowl"],["sign.jpg","The sign"]];
   const row=$("#stripRow");
   row.innerHTML=data.map((d,i)=>`<div class="strip${i===0?" open":""}"><img src="${d[0]}" alt="${d[1]} at House of Orugallu" loading="lazy"><div class="lbl">${d[1]}</div><div class="vert">${d[1]}</div></div>`).join("");
   row.addEventListener("click",e=>{const s=e.target.closest(".strip");if(!s)return;$$(".strip").forEach(x=>x.classList.toggle("open",x===s));});
@@ -772,7 +818,7 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
   if(!$("#moodTrack"))return;
   const moods=[
     ["Evenings","Sunset by the lake","hero.jpg","Tables along the glass as the light goes."],
-    ["Weekends","Family lunches","table.jpg","Long spreads, slow afternoons."],
+    ["Weekends","Family lunches","mood-spread.jpg","Long spreads, slow afternoons."],
     ["Every night","Tandoor & kebabs","kebab-bowl.jpg","Off the fire, onto the table."],
     ["Late night","Pours till 2 AM","kebab-platter.jpg","The bar runs as late as you do."],
     ["Every day","Dum biryani","biryani.jpg","Sealed, slow, opened at the table."],
