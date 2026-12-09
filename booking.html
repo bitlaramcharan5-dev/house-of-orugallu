@@ -19,7 +19,7 @@
   --red:#c8102e;
   --red-dark:#8e0b21;
   --red-deep:#6d0818;
-  --yellow:#d9a441;
+  --yellow:#e3ac1e;
   --ink:#23120e;
   --brown:#4a2c1c;
   --anton:'Anton',sans-serif;
@@ -452,6 +452,14 @@ footer{background:#380a13}
 .onav button{color:var(--ink)}
 .ocard .obadge{color:var(--ink)}
 .vrow .ic{color:var(--ink)}
+.socialline .btn{display:inline-flex;align-items:center;gap:9px}
+.socialline .btn svg{flex:none}
+html,body{overflow-x:hidden}
+.visit h2{font-size:clamp(30px,8.5vw,66px);overflow-wrap:break-word}
+.visit .vrow b,.visit .vrow span{overflow-wrap:anywhere}
+@media(max-width:900px){.vrow .ic{width:58px;height:58px;font-size:22px;box-shadow:0 4px 0 var(--ink)}}
+.combo .tag,.mood .day,.ocard .obadge,.vrow .ic{background:linear-gradient(135deg,#f7dd72 0%,#e3ac1e 55%,#c28e12 100%)}
+.btn-y,.nextpg a{border-color:#e8c14d;box-shadow:0 4px 0 var(--ink),0 0 10px rgba(232,193,77,.35)}
 </style>
 </head>
 <body>
@@ -515,10 +523,10 @@ footer{background:#380a13}
       <div class="vrow"><div class="ic">✆</div><div><b><a href="tel:+917799446403">+91 77994 46403</a></b><span>Call for tables and takeaway</span></div></div>
       <div class="vrow"><div class="ic">◷</div><div><b>12 noon – 2 AM</b><span>Kitchen and bar, every day</span></div></div>
       <div class="socialline">
-        <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=HOUSE+OF+ORUGALLU&query_place_id=ChIJHUqoFK9PMzoR5CXnNT_9K6g" target="_blank" rel="noopener">Google Maps</a>
-        <a class="btn btn-o" href="https://www.instagram.com/house.of.orugallu/" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn btn-o" href="https://www.swiggy.com/city/warangal/house-of-orugallu-hanamkonda-rest1392468" target="_blank" rel="noopener">Swiggy</a>
-        <a class="btn btn-o" href="https://www.zomato.com/warangal/house-of-orugallu-hanamakonda/order" target="_blank" rel="noopener">Zomato</a>
+        <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=HOUSE+OF+ORUGALLU&query_place_id=ChIJHUqoFK9PMzoR5CXnNT_9K6g" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle fill="#fff" cx="12" cy="9" r="2.6"/></svg><span>Google Maps</span></a>
+        <a class="btn btn-o" href="https://www.instagram.com/house.of.orugallu/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#E1306C" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="#E1306C" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.5" fill="#E1306C"/></svg><span>Instagram</span></a>
+        <a class="btn btn-o" href="https://www.swiggy.com/city/warangal/house-of-orugallu-hanamkonda-rest1392468" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FC8019"/><path fill="#fff" d="M12 4.2c-3.2 0-5.7 2.5-5.7 5.6 0 4 5.7 10 5.7 10s5.7-6 5.7-10c0-3.1-2.5-5.6-5.7-5.6zm0 7.7a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2z"/></svg><span>Swiggy</span></a>
+        <a class="btn btn-o" href="https://www.zomato.com/warangal/house-of-orugallu-hanamakonda/order" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#E23744"/><path fill="#fff" d="M7.5 8.2h9v2.1l-5.3 5h5.4v2.5h-9v-2.1l5.3-5H7.5z"/></svg><span>Zomato</span></a>
       </div>
     </div>
     <div class="reveal">
