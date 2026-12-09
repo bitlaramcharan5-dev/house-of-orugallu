@@ -176,6 +176,16 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 }
 img.mark{display:block;object-fit:cover}
 img.cm{display:block;object-fit:cover}
+.nextpg{display:flex;justify-content:center;padding:44px 4vw 54px}
+.nextpg a{display:inline-flex;align-items:center;gap:10px;font-family:var(--anton);font-size:20px;letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:16px 30px;box-shadow:0 6px 0 var(--ink);text-decoration:none}
+.nextpg a:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.tabbar{display:none}
+@media(max-width:900px){
+body{padding-bottom:82px}
+.tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:90;background:var(--paper);border-top:3px solid var(--ink)}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 2px 15px;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.tabbar a.act{color:var(--red)}
+}
 .pagehead{padding:150px 4vw 46px;background:var(--cream);border-bottom:3px solid var(--ink)}
 .pagehead h1{font-family:var(--anton);font-size:clamp(44px,6.4vw,92px);color:var(--red);text-transform:uppercase;line-height:.95;margin:12px 0 10px}
 .pagehead p{max-width:52ch;font-weight:600}
@@ -390,6 +400,14 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
     <a class="btn btn-y" href="booking.html">Book a table</a>
   </div>
 </nav>
+
+<nav class="tabbar" aria-label="Pages">
+  <a href="index.html" data-pg="index">Home</a>
+  <a href="kitchen.html" data-pg="kitchen">Kitchen</a>
+  <a href="bar.html" class="act" data-pg="bar">Bar</a>
+  <a href="menu.html" data-pg="menu">Menu</a>
+  <a href="booking.html" data-pg="booking">Book</a>
+</nav>
 <section class="pagehead">
   <div class="kick">Pours till 2 AM</div>
   <h1 class="anton">The Bar</h1>
@@ -427,6 +445,7 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
   </div>
 </section>
 
+<div class="nextpg"><a href="menu.html">Next: The Menu →</a></div>
 <footer>
   <div class="wrap">
     <div class="word">House of Orugallu</div>
