@@ -482,7 +482,7 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
         <div class="hrow" style="margin:8px 0 0"><span class="price-pill" id="oPrice">₹1,499</span><a class="btn btn-y" href="tel:+917799446403">Call to book</a></div>
       </div>
       <div class="oph">
-        <img id="oImg" src="kebab-platter.jpg" alt="House of Orugallu special">
+        <img id="oImg" src="bar-tower.jpg" alt="House of Orugallu special">
         <div class="obadge" id="oBadge">House<br>special</div>
       </div>
       <div class="onav"><button id="oPrev" aria-label="Previous offer">←</button><button id="oNext" aria-label="Next offer">→</button></div>
@@ -758,6 +758,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
     $("#oPrice").textContent=s.price;$("#oImg").src=s.img;$("#oBadge").innerHTML=s.badge;
     $$("#oDots i").forEach((d,k)=>d.classList.toggle("on",k===i));
   }
+  paint();
   $("#oPrev").onclick=()=>{i=(i-1+slides.length)%slides.length;paint();};
   $("#oNext").onclick=()=>{i=(i+1)%slides.length;paint();};
 })();
