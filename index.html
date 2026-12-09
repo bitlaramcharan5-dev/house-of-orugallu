@@ -171,6 +171,10 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   .strip .vert{writing-mode:horizontal-tb;left:16px;transform:none;bottom:50%;translate:0 50%}
   .strip.open{height:280px}
 }
+.pagehead{padding:150px 4vw 46px;background:var(--cream);border-bottom:3px solid var(--ink)}
+.pagehead h1{font-family:var(--anton);font-size:clamp(44px,6.4vw,92px);color:var(--red);text-transform:uppercase;line-height:.95;margin:12px 0 10px}
+.pagehead p{max-width:52ch;font-weight:600}
+.nav .links a.act{color:var(--red)}
 </style>
 <style>
 /* reel */
@@ -372,17 +376,15 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
 </style>
 </head>
 <body>
-
 <nav class="nav">
   <div class="bar">
-    <a class="logo" href="#top"><span class="mark">ఓ</span><span class="nm">House of<br>Orugallu</span></a>
+    <a class="logo" href="index.html"><span class="mark">ఓ</span><span class="nm">House of<br>Orugallu</span></a>
     <div class="links">
-      <a href="#set">Pre-order</a><a href="#kitchen">Kitchen</a><a href="#bar">Bar</a><a href="#menu">Menu</a><a href="#moods">Nights</a><a href="#visit">Visit</a>
+      <a href="index.html" class="act" data-pg="index">Home</a><a href="kitchen.html" data-pg="kitchen">Kitchen</a><a href="bar.html" data-pg="bar">Bar</a><a href="menu.html" data-pg="menu">Menu</a><a href="index.html#visit">Visit</a>
     </div>
-    <a class="btn btn-y" href="#book">Book a table</a>
+    <a class="btn btn-y" href="booking.html">Book a table</a>
   </div>
 </nav>
-
 <header class="hero" id="top">
   <div class="hinfo">
     <div class="kick">Telangana kitchen &amp; bar · by the lake</div>
@@ -390,7 +392,7 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
     <p class="desc" id="dishDesc">Fragrant basmati layered with tender mutton, sealed and finished on slow dum.</p>
     <div class="hrow">
       <span class="price-pill" id="dishPrice">₹579</span>
-      <a class="btn btn-y" href="#menu">View the dish</a>
+      <a class="btn btn-y" href="menu.html">View the dish</a>
     </div>
     <div class="harrows">
       <button class="arrowbtn" id="prevDish" aria-label="Previous dish">←</button>
@@ -409,103 +411,6 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
 
 <div class="ticker"><div class="tr" id="tick1"></div></div>
 
-<section class="set" id="set">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="kick">Set your own table</div>
-        <p style="font-weight:600;color:var(--brown);max-width:44ch;margin-top:8px">Tap a dish to add it to your table. Send the list on WhatsApp and it lands before you do.</p>
-      </div>
-      <h2 class="anton">Set your<br>own table</h2>
-    </div>
-    <div class="grid">
-      <div>
-        <div class="tabs" id="setTabs"></div>
-        <div id="setList"></div>
-      </div>
-      <aside class="ticket" id="ticket">
-        <h3>Your table <small id="tkCount">0 items</small></h3>
-        <div class="sub">Pre-order ticket · pay at the table</div>
-        <div class="empty" id="ticketEmpty">Nothing picked yet. Add dishes from the list.</div>
-        <div class="lines" id="ticketLines" style="display:none"></div>
-        <div class="total"><span class="t">Total</span><span class="v" id="ticketTotal">₹0</span></div>
-        <button class="btn btn-y" id="ticketWa" disabled style="opacity:.45">Order with my booking</button>
-        <div class="note">Sends on WhatsApp · or call <a href="tel:+917799446403">+91 77994 46403</a></div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="kitchen" id="kitchen">
-  <div class="kb">
-    <img src="table.jpg" alt="A full table of dishes by the window, the lake behind">
-    <div class="wrap">
-      <div class="kick" style="color:var(--yellow)">The kitchen</div>
-      <h2 class="anton">Bold spice, slow dum, <em>honest fire.</em></h2>
-      <p class="ktext">Telangana hearth cooking first: gongura, natu kodi, koramenu, roasts off the tandoor and biryani sealed for dum. 195 dishes, one long evening.</p>
-      <a class="btn btn-y" href="#menu">See the menu</a>
-    </div>
-  </div>
-  <div class="combos">
-    <div class="wrap combo-grid" id="comboGrid"></div>
-  </div>
-</section>
-
-<section class="strips" id="gallery">
-  <div class="wrap">
-    <h2 class="anton">Dining at Orugallu</h2>
-    <p class="sub">The room, the lake, the plates. Photos from the restaurant's Google listing.</p>
-    <div class="strip-row" id="stripRow"></div>
-  </div>
-</section>
-
-<section class="reel" id="bar">
-  <div class="ticker y"><div class="tr" id="tick2"></div></div>
-  <div class="pin">
-    <div class="ribbon"><svg viewBox="0 0 1200 80" preserveAspectRatio="none"><path id="wave" d="M0,40 Q150,10 300,40 T600,40 T900,40 T1200,40" fill="none"/><text><textPath href="#wave" id="waveText"></textPath></text></svg></div>
-    <div class="mega anton">Poured <b>late.</b></div>
-    <div class="rtrack" id="rtrack"></div>
-    <div class="rprog">
-      <div class="bar"><i id="rbar"></i></div>
-      <div class="cnt" id="rcnt">01 / 10</div>
-    </div>
-  </div>
-</section>
-
-<section class="offers" id="offers">
-  <div class="wrap">
-    <div class="ocard" id="ocard">
-      <div class="otext">
-        <span class="otag" id="oTag">Bar special</span>
-        <h3 id="oTitle">Beer Tower · 3 L</h3>
-        <p id="oDesc">Three litres of draught for the table. The lakeside way to settle in for the evening.</p>
-        <div class="hrow" style="margin:8px 0 0"><span class="price-pill" id="oPrice">₹1,499</span><a class="btn btn-y" href="tel:+917799446403">Call to book</a></div>
-      </div>
-      <div class="oph">
-        <img id="oImg" src="bar-tower.jpg" alt="House of Orugallu special">
-        <div class="obadge" id="oBadge">House<br>special</div>
-      </div>
-      <div class="onav"><button id="oPrev" aria-label="Previous offer">←</button><button id="oNext" aria-label="Next offer">→</button></div>
-      <div class="odots" id="oDots"></div>
-    </div>
-  </div>
-</section>
-
-<section class="book menu-sec" id="menu">
-  <div class="kick" style="text-align:center">The menu</div>
-  <h2 class="anton">Open the book</h2>
-  <div class="bookstage" id="bookstage">
-    <div class="bookwrap">
-      <div class="bk" id="bk"></div>
-    </div>
-  </div>
-  <div class="chips" id="bookChips"></div>
-  <div class="booknav">
-    <button class="arrowbtn" id="bkPrev" aria-label="Previous page">←</button>
-    <button class="arrowbtn" id="bkNext" aria-label="Next page">→</button>
-  </div>
-</section>
-
 <section class="wipe" id="wipe">
   <div class="bigtxt anton">Fire &amp; Lake</div>
   <div class="wl"><img src="kebab-bowl.jpg" alt="Kebabs from the fire, topped with onion and lemon"></div>
@@ -513,7 +418,7 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
   <div class="handle" id="wipeHandle"></div>
   <div class="wlbl anton">Fire<small>From the tandoor</small></div>
   <div class="wrlbl anton">Lake<small>The other side of the glass</small></div>
-  <a class="btn btn-y wcta" href="#book">Book a reservation</a>
+  <a class="btn btn-y wcta" href="booking.html">Book a reservation</a>
 </section>
 
 <section class="moods" id="moods">
@@ -524,39 +429,6 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
     </div>
   </div>
   <div class="mood-track" id="moodTrack"></div>
-</section>
-
-<section class="booking" id="book">
-  <div class="wrap">
-    <div class="bkcard reveal">
-      <div class="bkform">
-        <div class="kick">Reservations</div>
-        <h2 class="anton">Book a table</h2>
-        <div class="bgroup"><div class="gl">Day</div><div class="chips2" id="dayChips"></div></div>
-        <div class="bgroup"><div class="gl">Time</div><div class="chips2" id="timeChips"></div></div>
-        <div class="bgroup"><div class="gl">Seating</div><div class="chips2" id="zoneChips"></div></div>
-        <div class="bgroup"><div class="gl">Guests</div>
-          <div class="guests"><button id="gMinus" aria-label="Fewer guests">−</button><span class="gv" id="gVal">2 guests</span><button id="gPlus" aria-label="More guests">+</button></div>
-        </div>
-        <div class="bgroup"><div class="gl">Your details</div>
-          <input class="binput" id="bkName" type="text" placeholder="Name" autocomplete="name">
-          <input class="binput" id="bkPhone" type="tel" placeholder="Phone" autocomplete="tel">
-        </div>
-      </div>
-      <div class="bkside">
-        <img src="curry.jpg" alt="Chicken curry with naan and rice">
-        <div class="tk">
-          <h3>Your request</h3>
-          <div class="r"><span>Day</span><span id="tkDay">—</span></div>
-          <div class="r"><span>Time</span><span id="tkTime">—</span></div>
-          <div class="r"><span>Seating</span><span id="tkZone">—</span></div>
-          <div class="r"><span>Guests</span><span id="tkGuests">2</span></div>
-          <button class="btn btn-r" id="bkSend">Request on WhatsApp</button>
-          <span class="alt">or call <a href="tel:+917799446403">+91 77994 46403</a> · noon – 2 AM</span>
-        </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section class="visit" id="visit">
@@ -584,7 +456,7 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
 <footer>
   <div class="wrap">
     <div class="word">House of Orugallu</div>
-    <div class="fnav"><a href="#set">Pre-order</a><a href="#kitchen">Kitchen</a><a href="#bar">Bar</a><a href="#menu">Menu</a><a href="#book">Book</a><a href="#visit">Visit</a></div>
+    <div class="fnav"><a href="kitchen.html">Pre-order</a><a href="kitchen.html">Kitchen</a><a href="bar.html">Bar</a><a href="menu.html">Menu</a><a href="booking.html">Book</a><a href="index.html#visit">Visit</a></div>
     <div class="credit">Demo website by <b>Bitla's Production</b></div>
   </div>
 </footer>
@@ -600,18 +472,19 @@ const WA="https://wa.me/917799446403?text=";
 const PHOTOS=["biryani.jpg","starter.jpg","curry.jpg","kebab-bowl.jpg","kebab-platter.jpg","table.jpg"];
 
 /* open now */
-(function(){const h=new Date().getHours()+new Date().getMinutes()/60;const open=h>=12||h<2;
+(function(){if(!$("#openPill"))return;const h=new Date().getHours()+new Date().getMinutes()/60;const open=h>=12||h<2;
 $("#openPill").classList.toggle("closed",!open);
 $("#openTxt").textContent=open?"Open now · till 2 AM":"Opens at 12 noon";})();
 
 /* tickers */
 function tick(el,words){const half=words.map(w=>`<span>${w}</span><i>✦</i>`).join("");el.innerHTML=half+half;}
-tick($("#tick1"),["Orugallu Specials","Dum Biryani","Gongura","Natu Kodi","Tandoor","Full Bar","Lakeside Seating","Open Till 2 AM"]);
-tick($("#tick2"),DATA.bar.map(c=>c.category));
-$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.bar.map(c=>c.category).join(" · ");
+if($("#tick1"))tick($("#tick1"),["Orugallu Specials","Dum Biryani","Gongura","Natu Kodi","Tandoor","Full Bar","Lakeside Seating","Open Till 2 AM"]);
+if($("#tick2"))tick($("#tick2"),DATA.bar.map(c=>c.category));
+if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.bar.map(c=>c.category).join(" · ");
 
 /* hero rotating table */
 (function(){
+  if(!$("#dishName"))return;
   const names=["Mutton Biryani","Chicken Dum Biryani (single)","Telangana Kodi Roast","Tandoori Chicken","Gongura Mutton","Chitti Royyala Fry"];
   const all=DATA.food.flatMap(c=>c.items);
   const dishPics={"Mutton Biryani":"dish-mutton-biryani.jpg","Chicken Dum Biryani (single)":"dish-chicken-biryani.jpg","Telangana Kodi Roast":"dish-kodi-roast.jpg","Tandoori Chicken":"dish-tandoori.jpg","Gongura Mutton":"dish-gongura-mutton.jpg","Chitti Royyala Fry":"dish-prawns-fry.jpg"};
@@ -644,6 +517,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* set your table */
 (function(){
+  if(!$("#setTabs"))return;
   const tabs=$("#setTabs"),list=$("#setList");
   const order={};let cur=0;
   tabs.innerHTML=DATA.food.map((c,i)=>`<button class="tab${i===0?" on":""}" data-i="${i}">${c.category}</button>`).join("");
@@ -696,6 +570,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* combos */
 (function(){
+  if(!$("#comboGrid"))return;
   const picks=[["Chef's pick","Mutton Biryani","biryani.jpg"],["Signature","Tandoori Chicken","kebab-bowl.jpg"],["Group favourite","Gongura Mutton","curry.jpg"],["Date night","Chicken Malai Tikka","starter.jpg"]];
   const all=DATA.food.flatMap(c=>c.items);
   $("#comboGrid").innerHTML=picks.map(([tag,n,ph])=>{
@@ -709,6 +584,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* strips */
 (function(){
+  if(!$("#stripRow"))return;
   const data=[["hero.jpg","The dining room"],["table.jpg","Table by the window"],["kebab-platter.jpg","Kebab platter"],["biryani.jpg","Dum biryani"],["starter.jpg","Starters"],["curry.jpg","Curry & naan"],["kebab-bowl.jpg","Kebab bowl"],["sign.jpg","The sign"]];
   const row=$("#stripRow");
   row.innerHTML=data.map((d,i)=>`<div class="strip${i===0?" open":""}"><img src="${d[0]}" alt="${d[1]} at House of Orugallu" loading="lazy"><div class="lbl">${d[1]}</div><div class="vert">${d[1]}</div></div>`).join("");
@@ -718,6 +594,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* bar reel */
 (function(){
+  if(!$("#rtrack"))return;
   const track=$("#rtrack");
   track.innerHTML=DATA.bar.map((c,i)=>`<div class="rcard"><div class="num">${String(i+1).padStart(2,"0")}</div><h3>${c.category}</h3><div class="note">${c.note||"From the bar"}</div><ul>${c.items.map(([n,p])=>`<li><span>${n}</span><span>₹${p}</span></li>`).join("")}</ul></div>`).join("");
   const sec=$("#bar"),barEl=$("#rbar"),cnt=$("#rcnt"),mq=matchMedia("(max-width:900px)");
@@ -744,6 +621,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* offers */
 (function(){
+  if(!$("#oDots"))return;
   const slides=[
     {tag:"Bar special",title:"Beer Tower · 3 L",desc:"Three litres of draught for the table. The lakeside way to settle in for the evening.",price:"₹1,499",img:"bar-tower.jpg",badge:"House<br>special"},
     {tag:"From the bar",title:"Bartender Special Cocktail",desc:"The bartender's own recipe, made at the counter. Ask what's in it when you get there.",price:"₹999",img:"bar-cocktail.jpg",badge:"Bar<br>counter"},
@@ -765,6 +643,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* menu book */
 (function(){
+  if(!$("#bk"))return;
   const spreads=[];
   DATA.food.forEach(c=>{
     const chunks=[];
@@ -857,6 +736,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* wipe */
 (function(){
+  if(!$("#wipe"))return;
   const sec=$("#wipe"),r=$("#wipeR"),h=$("#wipeHandle");
   let pos=50,touched=false,raf;
   function set(p){pos=Math.min(96,Math.max(4,p));r.style.clipPath=`inset(0 0 0 ${pos}%)`;h.style.left=pos+"%";}
@@ -878,6 +758,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* moods */
 (function(){
+  if(!$("#moodTrack"))return;
   const moods=[
     ["Evenings","Sunset by the lake","hero.jpg","Tables along the glass as the light goes."],
     ["Weekends","Family lunches","table.jpg","Long spreads, slow afternoons."],
@@ -894,6 +775,7 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 
 /* booking */
 (function(){
+  if(!$("#dayChips"))return;
   const now=new Date();const days=[];
   for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()+i);days.push(d);}
   const fmt=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
