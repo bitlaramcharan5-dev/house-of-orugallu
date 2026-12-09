@@ -614,8 +614,9 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 (function(){
   const names=["Mutton Biryani","Chicken Dum Biryani (single)","Telangana Kodi Roast","Tandoori Chicken","Gongura Mutton","Chitti Royyala Fry"];
   const all=DATA.food.flatMap(c=>c.items);
+  const dishPics={"Mutton Biryani":"dish-mutton-biryani.jpg","Chicken Dum Biryani (single)":"dish-chicken-biryani.jpg","Telangana Kodi Roast":"dish-kodi-roast.jpg","Tandoori Chicken":"dish-tandoori.jpg","Gongura Mutton":"dish-gongura-mutton.jpg","Chitti Royyala Fry":"dish-prawns-fry.jpg"};
   const dishes=names.map((n,i)=>{const it=all.find(x=>x.name===n)||{name:n,price:0,desc:""};
-    return {name:n,price:it.price,desc:it.desc||"A House of Orugallu signature.",photo:PHOTOS[i%PHOTOS.length]};});
+    return {name:n,price:it.price,desc:it.desc||"A House of Orugallu signature.",photo:dishPics[n]||PHOTOS[i%PHOTOS.length]};});
   const ring=$("#tring"),N=dishes.length,step=360/N;
   ring.innerHTML=dishes.map((d,i)=>`<div class="dish" data-i="${i}"><img src="${d.photo}" alt="${d.name}"><span class="badge">${INR(d.price)}</span></div>`).join("");
   const els=$$("#tring .dish");
@@ -744,9 +745,9 @@ $("#waveText").textContent=DATA.bar.map(c=>c.category).join(" · ")+" · "+DATA.
 /* offers */
 (function(){
   const slides=[
-    {tag:"Bar special",title:"Beer Tower · 3 L",desc:"Three litres of draught for the table. The lakeside way to settle in for the evening.",price:"₹1,499",img:"kebab-platter.jpg",badge:"House<br>special"},
-    {tag:"From the bar",title:"Bartender Special Cocktail",desc:"The bartender's own recipe, made at the counter. Ask what's in it when you get there.",price:"₹999",img:"starter.jpg",badge:"Bar<br>counter"},
-    {tag:"Draught",title:"Pitcher · 1.5 L",desc:"Chilled draught by the pitcher, poured till 2 AM every night.",price:"₹899",img:"table.jpg",badge:"Till<br>2 AM"},
+    {tag:"Bar special",title:"Beer Tower · 3 L",desc:"Three litres of draught for the table. The lakeside way to settle in for the evening.",price:"₹1,499",img:"bar-tower.jpg",badge:"House<br>special"},
+    {tag:"From the bar",title:"Bartender Special Cocktail",desc:"The bartender's own recipe, made at the counter. Ask what's in it when you get there.",price:"₹999",img:"bar-cocktail.jpg",badge:"Bar<br>counter"},
+    {tag:"Draught",title:"Pitcher · 1.5 L",desc:"Chilled draught by the pitcher, poured till 2 AM every night.",price:"₹899",img:"bar-pitcher.jpg",badge:"Till<br>2 AM"},
   ];
   let i=0;
   const dots=$("#oDots");
