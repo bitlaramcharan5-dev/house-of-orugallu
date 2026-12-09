@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House of Orugallu · Lakeside Telangana Kitchen &amp; Bar, Hanamkonda</title>
+<meta name="description" content="House of Orugallu, Hanamkonda. Lakeside Telangana kitchen and bar: gongura, natu kodi, dum biryani, tandoor and a full bar. Open 12 noon to 2 AM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Forum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0a06;
+  --ink-2:#141009;
+  --ink-3:#1c1610;
+  --panel:#201a12;
+  --line:rgba(220,178,106,.18);
+  --line-soft:rgba(233,226,212,.09);
+  --gold:#dcb26a;
+  --gold-hi:#eccf92;
+  --terra:#c65b39;
+  --cream:#efe7d6;
+  --muted:#a89d88;
+  --green:#7fb069;
+  --red:#c0392b;
+  --font-d:'Forum',serif;
+  --font-b:'DM Sans',sans-serif;
+  --rad:22px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:var(--font-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+::selection{background:var(--gold);color:var(--ink)}
+
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.kicker{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.kicker::before{content:"";width:44px;height:1px;background:var(--gold);opacity:.7}
+h1,h2,h3{font-family:var(--font-d);font-weight:400;line-height:1.04}
+.display{font-size:clamp(44px,7.4vw,108px);letter-spacing:.01em}
+.h2{font-size:clamp(34px,4.6vw,64px)}
+.lede{color:var(--muted);font-size:17px;max-width:56ch}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;padding:18px 0;transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(13,10,6,.82);backdrop-filter:blur(14px);padding:12px 0;border-color:var(--line-soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mono{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:var(--font-d);color:var(--gold);font-size:15px;letter-spacing:.08em}
+.brand .word{font-family:var(--font-d);font-size:19px;letter-spacing:.14em;text-transform:uppercase}
+.brand .word small{display:block;font-family:var(--font-b);font-size:9px;letter-spacing:.42em;color:var(--muted);margin-top:2px}
+.nav-links{display:flex;gap:26px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.nav-links a{transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-hi)}
+.btn-ghost{border:1px solid var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.nav .btn{padding:11px 20px}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,10,6,.96) 4%,rgba(13,10,6,.55) 42%,rgba(13,10,6,.28) 70%,rgba(13,10,6,.45))}
+.hero .wrap{position:relative;z-index:2;padding:140px 0 64px}
+.hero .kicker{margin-bottom:22px}
+.hero h1{margin:0 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lede{margin-bottom:30px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;letter-spacing:.06em;color:var(--cream);background:rgba(13,10,6,.4);backdrop-filter:blur(6px)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.pill .dot.off{background:var(--terra);box-shadow:0 0 10px var(--terra)}
+.pill b{color:var(--gold);font-weight:500}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.scroll-cue{position:absolute;right:4vw;bottom:36px;z-index:2;writing-mode:vertical-rl;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+.scroll-cue::after{content:"";width:1px;height:56px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line-soft);padding:16px 0;overflow:hidden;background:var(--ink-2)}
+.marquee .track{display:flex;gap:0;width:max-content;animation:mq 34s linear infinite}
+.marquee span{font-family:var(--font-d);font-size:clamp(18px,2.2vw,26px);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:0 26px;white-space:nowrap}
+.marquee i{color:var(--terra);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- story ---------- */
+.story{padding:120px 0}
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story h2{margin:18px 0 24px}
+.story p{color:var(--muted);margin-bottom:16px;max-width:52ch}
+.story p b{color:var(--cream);font-weight:500}
+.story .photos{position:relative;padding-bottom:70px}
+.story .photos .big{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line-soft)}
+.story .photos .small{position:absolute;right:-4%;bottom:0;width:52%;border-radius:var(--rad);overflow:hidden;border:6px solid var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.photocap{margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.stats{display:flex;gap:38px;margin-top:34px;flex-wrap:wrap}
+.stat .n{font-family:var(--font-d);font-size:40px;color:var(--gold)}
+.stat .l{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+@media(max-width:900px){.story .grid{grid-template-columns:1fr;gap:44px}.story{padding:84px 0}}
+
+/* ---------- signatures ---------- */
+.sigs{padding:110px 0;background:var(--ink-2);border-block:1px solid var(--line-soft)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:46px;flex-wrap:wrap}
+.sig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.sig{position:relative;border:1px solid var(--line-soft);border-radius:var(--rad);padding:22px;background:var(--ink-3);overflow:hidden;transition:transform .45s var(--ease),border-color .45s}
+.sig:hover{transform:translateY(-5px);border-color:var(--line)}
+.sig.ph{padding:0;display:flex;flex-direction:column}
+.sig.ph img{height:190px;width:100%;object-fit:cover}
+.sig.ph .body{padding:20px 22px 22px}
+.sig .tag{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:10px}
+.sig h3{font-size:25px;margin-bottom:8px}
+.sig .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sig .cat{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.sig .price{font-family:var(--font-d);font-size:21px;color:var(--gold);white-space:nowrap}
+.veg{display:inline-block;width:12px;height:12px;border:1.5px solid var(--green);border-radius:3px;position:relative;flex:none}
+.veg::after{content:"";position:absolute;inset:2.5px;background:var(--green);border-radius:50%}
+.veg.nv{border-color:var(--red)}.veg.nv::after{background:var(--red);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* ---------- set your table ---------- */
+.set{padding:110px 0}
+.set .grid{display:grid;grid-template-columns:1fr 380px;gap:44px;align-items:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 26px}
+.tab{padding:9px 18px;border:1px solid var(--line-soft);border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:all .3s}
+.tab.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.dishrow{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line-soft)}
+.dishrow .nm{flex:1;min-width:0}
+.dishrow .nm b{display:block;font-weight:500;font-size:15.5px}
+.dishrow .nm span{font-size:12.5px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dishrow .pr{font-family:var(--font-d);color:var(--gold);font-size:18px;white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-size:16px;line-height:1;display:grid;place-items:center;transition:all .25s}
+.stepper button:hover{background:var(--gold);color:var(--ink)}
+.stepper .q{min-width:18px;text-align:center;font-weight:700;color:var(--gold)}
+.ticket{position:sticky;top:96px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:26px}
+.ticket h3{font-size:26px;margin-bottom:4px}
+.ticket .sub{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.ticket .empty{color:var(--muted);font-size:14px;padding:18px 0;border-block:1px dashed var(--line)}
+.ticket .lines{max-height:250px;overflow:auto;border-block:1px dashed var(--line);padding:6px 0;margin-bottom:14px}
+.tline{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13.5px}
+.tline .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tline .a{font-family:var(--font-d);color:var(--gold);white-space:nowrap}
+.tline .mini{display:flex;align-items:center;gap:7px}
+.tline .mini button{width:22px;height:22px;font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.total .t{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.total .v{font-family:var(--font-d);font-size:34px;color:var(--gold)}
+.ticket .btn{width:100%;justify-content:center;margin-bottom:10px}
+.ticket .note{font-size:11.5px;color:var(--muted);text-align:center}
+@media(max-width:960px){.set .grid{grid-template-columns:1fr}.ticket{position:static}}
+
+/* ---------- menu book ---------- */
+.menu{padding:110px 0;background:var(--ink-2);border-block:1px solid var(--line-soft)}
+.menu .layout{display:grid;grid-template-columns:230px 1fr;gap:50px;align-items:start}
+.chapters{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px}
+.chapter{text-align:left;padding:10px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-left:2px solid var(--line-soft);transition:all .3s}
+.chapter:hover{color:var(--cream)}
+.chapter.on{color:var(--gold);border-color:var(--gold)}
+.catblock{margin-bottom:56px;scroll-margin-top:110px}
+.catblock>h3{font-size:clamp(26px,3vw,38px);color:var(--gold);margin-bottom:6px}
+.catblock .count{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:6px 44px}
+.mi{padding:9px 0}
+.mi .top{display:flex;align-items:baseline;gap:10px}
+.mi .nm{font-size:15px;font-weight:500}
+.mi .lead{flex:1;border-bottom:1px dotted rgba(220,178,106,.35);transform:translateY(-4px)}
+.mi .pr{font-family:var(--font-d);color:var(--gold);font-size:17px;white-space:nowrap}
+.mi .ds{font-size:12.5px;color:var(--muted);margin-top:2px}
+.menu-legend{display:flex;gap:22px;font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.06em}
+.menu-legend span{display:flex;align-items:center;gap:8px}
+@media(max-width:960px){.menu .layout{grid-template-columns:1fr}.chapters{position:static;flex-direction:row;overflow-x:auto;padding-bottom:8px}.chapter{border-left:0;border-bottom:2px solid var(--line-soft);white-space:nowrap}.chapter.on{border-color:var(--gold)}}
+@media(max-width:700px){.items{grid-template-columns:1fr}}
+
+/* ---------- bar reel ---------- */
+.reel{position:relative;background:var(--ink)}
+.reel .pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.reel .head{padding:0 4vw;margin-bottom:38px}
+.reel .head h2{font-size:clamp(34px,4.6vw,64px)}
+.reel .head .kicker{margin-bottom:16px}
+.rtrack{display:flex;gap:20px;padding:0 4vw;will-change:transform;width:max-content}
+.rcard{flex:none;width:min(340px,78vw);background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:28px;display:flex;flex-direction:column;min-height:380px}
+.rcard .num{font-family:var(--font-d);font-size:52px;color:transparent;-webkit-text-stroke:1px var(--gold);opacity:.9}
+.rcard h3{font-size:30px;color:var(--gold);margin:14px 0 4px}
+.rcard .note{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.rcard ul{list-style:none;flex:1}
+.rcard li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:13.5px}
+.rcard li span:first-child{color:var(--cream)}
+.rcard li span:last-child{font-family:var(--font-d);color:var(--gold);white-space:nowrap}
+.rprog{display:flex;align-items:center;gap:16px;padding:0 4vw;margin-top:38px}
+.rprog .bar{flex:1;height:2px;background:var(--line-soft);position:relative}
+.rprog .bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);width:0%}
+.rprog .cnt{font-family:var(--font-d);color:var(--gold);font-size:15px;letter-spacing:.14em}
+@media(max-width:900px){
+  .reel .pin{position:static;height:auto;display:block;padding:90px 0}
+  .rtrack{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:12px}
+  .rcard{scroll-snap-align:start}
+  .rprog{display:none}
+}
+
+/* ---------- gallery strips ---------- */
+.strips{padding:110px 0}
+.strip-row{display:flex;gap:10px;height:480px;margin-top:46px}
+.strip{position:relative;flex:1;border-radius:var(--rad);overflow:hidden;cursor:pointer;transition:flex .7s var(--ease);border:1px solid var(--line-soft)}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.strip:hover img{transform:scale(1.05)}
+.strip .lbl{position:absolute;inset:auto 0 0;padding:20px;background:linear-gradient(transparent,rgba(13,10,6,.9));font-family:var(--font-d);font-size:21px;opacity:0;transition:opacity .5s}
+.strip .vert{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream);text-shadow:0 1px 8px rgba(0,0,0,.8);transition:opacity .4s}
+.strip.open{flex:3.4}
+.strip.open .lbl{opacity:1}
+.strip.open .vert{opacity:0}
+@media(max-width:800px){
+  .strip-row{flex-direction:column;height:auto}
+  .strip{height:84px;flex:none}
+  .strip .vert{writing-mode:horizontal-tb;left:20px;transform:none;bottom:50%;translate:0 50%}
+  .strip.open{height:300px}
+  .strip .lbl{font-size:17px}
+}
+
+/* ---------- booking ---------- */
+.book{padding:110px 0;background:var(--ink-2);border-block:1px solid var(--line-soft)}
+.book-card{display:grid;grid-template-columns:1.25fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.book-form{padding:44px}
+.book-form .kicker{margin-bottom:14px}
+.book-form h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:26px}
+.bgroup{margin-bottom:22px}
+.bgroup .gl{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 16px;border:1px solid var(--line-soft);border-radius:12px;font-size:13px;color:var(--cream);transition:all .25s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.binput{width:100%;background:var(--ink);border:1px solid var(--line-soft);border-radius:12px;padding:13px 16px;color:var(--cream);font-family:inherit;font-size:14px;margin-top:8px;outline:none;transition:border-color .3s}
+.binput:focus{border-color:var(--gold)}
+.guests{display:flex;align-items:center;gap:16px}
+.guests button{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-size:18px}
+.guests button:hover{background:var(--gold);color:var(--ink)}
+.guests .gv{font-family:var(--font-d);font-size:26px;min-width:70px;text-align:center}
+.book-side{position:relative;min-height:100%;display:flex}
+.book-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book-side .tk{position:relative;z-index:2;margin:auto;width:min(320px,84%);background:rgba(13,10,6,.86);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:26px}
+.tk h3{font-size:24px;color:var(--gold);margin-bottom:14px}
+.tk .r{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line-soft)}
+.tk .r span:first-child{color:var(--muted)}
+.tk .btn{width:100%;justify-content:center;margin-top:18px}
+.tk .alt{display:block;text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px;letter-spacing:.04em}
+.tk .alt a{color:var(--gold)}
+@media(max-width:900px){
+  .book-card{grid-template-columns:1fr}
+  .book-side{min-height:300px}
+  .book-form{padding:30px 22px}
+}
+
+/* ---------- visit ---------- */
+.visit{padding:110px 0}
+.visit .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.visit h2{margin:16px 0 26px}
+.vrow{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.vrow .ic{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:17px}
+.vrow b{display:block;font-weight:500;font-size:15.5px}
+.vrow span{font-size:13.5px;color:var(--muted)}
+.vrow a:hover{color:var(--gold)}
+.visit .ph{border-radius:var(--rad);overflow:hidden;border:1px solid var(--line-soft)}
+.socialline{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media(max-width:900px){.visit .grid{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{padding:56px 0 40px;border-top:1px solid var(--line-soft);text-align:center}
+footer .word{font-family:var(--font-d);font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+footer .fnav{display:flex;justify-content:center;gap:22px;margin:18px 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
+footer .fnav a:hover{color:var(--gold)}
+footer .credit{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:26px}
+footer .credit b{color:var(--gold);font-weight:500}
+html.snap .reveal{opacity:1!important;transform:none!important}
+html.snap .hero{min-height:820px}
+html.snap .reel .pin{position:static;height:auto;padding:90px 0}
+html.snap .rtrack{overflow-x:auto;width:auto}
+html.snap .rprog{display:none}
+html.snap{scroll-behavior:auto}
+html.tail .story,html.tail .sigs,html.tail .set,html.tail .menu{display:none}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mono">ఓ</span>
+      <span class="word">House of Orugallu<small>Kitchen · Bar · Lakeside</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#signatures">Signatures</a>
+      <a href="#menu">Menu</a>
+      <a href="#bar">Bar</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a class="btn btn-gold" href="#book">Book a table</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="bg" src="hero.jpg" alt="The dining room at House of Orugallu, tables along a wall of windows facing the lake">
+  <div class="wrap">
+    <div class="kicker">Hanamkonda · Lakeside Telangana Kitchen &amp; Bar</div>
+    <h1 class="display">House of<br><em>Orugallu</em></h1>
+    <p class="lede">Fire-led Telangana roasts, slow dum biryanis, gongura done properly, and a full bar that runs late, all at a table by the lake.</p>
+    <div class="pills">
+      <span class="pill" id="openPill"><span class="dot" id="openDot"></span><span id="openTxt">Open now</span></span>
+      <span class="pill">12 noon – 2 AM · every day</span>
+      <span class="pill">₹200–1,400 <b>/ person</b></span>
+      <span class="pill">Google <b>3.5★</b> · Zomato <b>4.2★</b> · Swiggy <b>3.8★</b></span>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#menu">Explore the menu</a>
+      <a class="btn btn-ghost" href="#book">Book a table</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="mq"></div>
+</div>
+
+<section class="story" id="story">
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="kicker">Our story</div>
+      <h2 class="h2">A table by the lake, named for a city of stone</h2>
+      <p><b>Orugallu</b> is the old Kakatiya name for Warangal: <b>oru gallu</b>, "one stone", for the rock the city was carved from. This kitchen carries that name on purpose.</p>
+      <p>The cooking is Telangana hearth food first: gongura, natu kodi, koramenu and chitti royyalu, roasts fired hard and biryanis sealed for slow dum. Around it, the full spread a long evening needs: tandoor, Indo-Chinese, breads, thalis, and a bar that pours till 2 AM.</p>
+      <p>Come for a family lunch by the windows, stay as the lake goes dark and the lounge lights come up.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">195</div><div class="l">Dishes on the menu</div></div>
+        <div class="stat"><div class="n">14<span style="font-size:22px">hrs</span></div><div class="l">Open every day</div></div>
+        <div class="stat"><div class="n">44</div><div class="l">Pours at the bar</div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="photos">
+        <div class="big"><img src="table.jpg" alt="A full table of dishes by the window, the lake behind" loading="lazy"></div>
+        <div class="small"><img src="kebab-platter.jpg" alt="A kebab platter with onion and lemon, the lake in the background" loading="lazy"></div>
+      </div>
+      <div class="photocap">Photos from the restaurant's Google listing.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sigs" id="signatures">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Chef's signatures</div>
+        <h2 class="h2" style="margin-top:14px">What the regulars order</h2>
+      </div>
+      <p class="lede">The plates Orugallu is known for: roasts off the fire, dum biryani, and the gongura everything.</p>
+    </div>
+    <div class="sig-grid" id="sigGrid"></div>
+  </div>
+</section>
+
+<section class="set" id="set">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Set your own table</div>
+        <h2 class="h2" style="margin-top:14px">Build your spread before you arrive</h2>
+      </div>
+      <p class="lede">Tap a dish to add it to your table. Send the list on WhatsApp and it will be ready when you sit down.</p>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="tabs" id="setTabs"></div>
+        <div id="setList"></div>
+      </div>
+      <aside class="ticket reveal" id="ticket">
+        <h3>Your table</h3>
+        <div class="sub">Pre-order ticket</div>
+        <div class="empty" id="ticketEmpty">Nothing picked yet. Add dishes from the list.</div>
+        <div class="lines" id="ticketLines" style="display:none"></div>
+        <div class="total"><span class="t">Total</span><span class="v" id="ticketTotal">₹0</span></div>
+        <button class="btn btn-gold" id="ticketWa" disabled style="opacity:.4">Send order on WhatsApp</button>
+        <div class="note">Pay at the table. Or call <a href="tel:+917799446403" style="color:var(--gold)">+91 77994 46403</a></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">The menu</div>
+        <h2 class="h2" style="margin-top:14px">Thirteen chapters, one long evening</h2>
+      </div>
+      <div class="menu-legend">
+        <span><i class="veg"></i> Veg</span>
+        <span><i class="veg nv"></i> Non-veg</span>
+      </div>
+    </div>
+    <div class="layout">
+      <nav class="chapters" id="chapters"></nav>
+      <div id="menuBody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="reel" id="bar">
+  <div class="pin">
+    <div class="head">
+      <div class="kicker">The bar</div>
+      <h2>Poured slow, served late</h2>
+    </div>
+    <div class="rtrack" id="rtrack"></div>
+    <div class="rprog">
+      <div class="bar"><i id="rbar"></i></div>
+      <div class="cnt" id="rcnt">01 / 10</div>
+    </div>
+  </div>
+</section>
+
+<section class="strips" id="gallery">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Dining at Orugallu</div>
+      <h2 class="h2" style="margin-top:14px">The room, the lake, the food</h2>
+    </div>
+    <div class="strip-row" id="stripRow"></div>
+    <div class="photocap">Photos from the restaurant's Google listing.</div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="book-card reveal">
+      <div class="book-form">
+        <div class="kicker">Reservations</div>
+        <h2>Book a table</h2>
+        <div class="bgroup">
+          <div class="gl">Day</div>
+          <div class="chips" id="dayChips"></div>
+        </div>
+        <div class="bgroup">
+          <div class="gl">Time</div>
+          <div class="chips" id="timeChips"></div>
+        </div>
+        <div class="bgroup">
+          <div class="gl">Seating</div>
+          <div class="chips" id="zoneChips"></div>
+        </div>
+        <div class="bgroup">
+          <div class="gl">Guests</div>
+          <div class="guests">
+            <button id="gMinus" aria-label="Fewer guests">−</button>
+            <span class="gv" id="gVal">2 guests</span>
+            <button id="gPlus" aria-label="More guests">+</button>
+          </div>
+        </div>
+        <div class="bgroup">
+          <div class="gl">Your details</div>
+          <input class="binput" id="bkName" type="text" placeholder="Name" autocomplete="name">
+          <input class="binput" id="bkPhone" type="tel" placeholder="Phone" autocomplete="tel">
+        </div>
+      </div>
+      <div class="book-side">
+        <img src="curry.jpg" alt="Chicken curry with naan and rice" loading="lazy">
+        <div class="tk">
+          <h3>Your request</h3>
+          <div class="r"><span>Day</span><span id="tkDay">—</span></div>
+          <div class="r"><span>Time</span><span id="tkTime">—</span></div>
+          <div class="r"><span>Seating</span><span id="tkZone">—</span></div>
+          <div class="r"><span>Guests</span><span id="tkGuests">2</span></div>
+          <button class="btn btn-gold" id="bkSend">Request on WhatsApp</button>
+          <span class="alt">or call <a href="tel:+917799446403">+91 77994 46403</a> · noon – 2 AM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="kicker">Visit</div>
+      <h2 class="h2">Find us by the lake</h2>
+      <div class="vrow">
+        <div class="ic">◈</div>
+        <div><b>5/1, Prashanthnagar Colony</b><span>Hanamkonda, Telangana 506004</span></div>
+      </div>
+      <div class="vrow">
+        <div class="ic">✆</div>
+        <div><b><a href="tel:+917799446403">+91 77994 46403</a></b><span>Call for tables and takeaway</span></div>
+      </div>
+      <div class="vrow">
+        <div class="ic">◷</div>
+        <div><b>12 noon – 2 AM</b><span>Kitchen and bar, every day</span></div>
+      </div>
+      <div class="socialline">
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=HOUSE+OF+ORUGALLU&query_place_id=ChIJHUqoFK9PMzoR5CXnNT_9K6g" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/house.of.orugallu/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-ghost" href="https://www.swiggy.com/city/warangal/house-of-orugallu-hanamkonda-rest1392468" target="_blank" rel="noopener">Swiggy</a>
+        <a class="btn btn-ghost" href="https://www.zomato.com/warangal/house-of-orugallu-hanamakonda/order" target="_blank" rel="noopener">Zomato</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="ph"><img src="sign.jpg" alt="The red House of Orugallu Kitchen and Lounge totem sign by the road" loading="lazy"></div>
+      <div class="photocap">The red totem sign on the main road. Photo from the restaurant's Google listing.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="word">House of Orugallu</div>
+    <div class="fnav">
+      <a href="#story">Story</a><a href="#signatures">Signatures</a><a href="#menu">Menu</a><a href="#bar">Bar</a><a href="#gallery">Gallery</a><a href="#book">Book</a><a href="#visit">Visit</a>
+    </div>
+    <div class="credit">Demo website by <b>Bitla's Production</b></div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+if(location.search.includes("snap"))document.documentElement.classList.add("snap");if(location.search.includes("tail"))document.documentElement.classList.add("tail");
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const INR=n=>"₹"+n.toLocaleString("en-IN");
+const WA="https://wa.me/917799446403?text=";
+
+/* nav */
+const nav=$("#nav");
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
+
+/* open now: 12:00 - 02:00 daily */
+(function(){
+  const h=new Date().getHours()+new Date().getMinutes()/60;
+  const open=h>=12||h<2;
+  $("#openDot").classList.toggle("off",!open);
+  $("#openTxt").textContent=open?"Open now · till 2 AM":"Opens at 12 noon";
+})();
+
+/* marquee */
+(function(){
+  const words=["Orugallu Specials","Dum Biryani","Gongura","Natu Kodi","Tandoor","Full Bar","Lakeside Seating","Open Till 2 AM"];
+  const half=words.map(w=>`<span>${w}</span><i>✦</i>`).join("");
+  $("#mq").innerHTML=half+half;
+})();
+
+/* signatures */
+(function(){
+  const photos={0:"biryani.jpg",2:"starter.jpg",6:"curry.jpg",9:"kebab-bowl.jpg"};
+  const alts={0:"A plate of dum biryani",2:"A plated starter with salad",6:"Chicken curry with naan and rice",9:"A bowl of dry kebabs topped with onion and lemon"};
+  const tags=["Chef's pick","Signature","Most loved","House classic"];
+  $("#sigGrid").innerHTML=DATA.signatures.map((s,i)=>{
+    const inner=`
+      <span class="tag">${tags[i%4]}</span>
+      <h3>${s.name}</h3>
+      <div class="row">
+        <span class="cat"><i class="veg${s.veg?"":" nv"}" style="vertical-align:-1px;margin-right:7px"></i>${s.cat}</span>
+        <span class="price">${INR(s.price)}</span>
+      </div>`;
+    return photos[i]
+      ?`<div class="sig ph reveal"><img src="${photos[i]}" alt="${alts[i]}" loading="lazy"><div class="body">${inner}</div></div>`
+      :`<div class="sig reveal">${inner}</div>`;
+  }).join("");
+})();
+
+/* set your table */
+(function(){
+  const tabs=$("#setTabs"), list=$("#setList");
+  const order={}; let cur=0;
+  tabs.innerHTML=DATA.food.map((c,i)=>`<button class="tab${i===0?" on":""}" data-i="${i}">${c.category}</button>`).join("");
+  function renderList(){
+    const c=DATA.food[cur];
+    list.innerHTML=c.items.map((it,i)=>{
+      const q=order[it.name]||0;
+      return `<div class="dishrow">
+        <i class="veg${it.veg?"":" nv"}" style="margin-top:2px"></i>
+        <div class="nm"><b>${it.name}</b>${it.desc?`<span>${it.desc}</span>`:""}</div>
+        <span class="pr">${INR(it.price)}</span>
+        <div class="stepper">
+          ${q?`<button data-a="-" data-n="${it.name}">−</button><span class="q">${q}</span>`:""}
+          <button data-a="+" data-n="${it.name}" aria-label="Add ${it.name}">+</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  function renderTicket(){
+    const names=Object.keys(order).filter(n=>order[n]>0);
+    const box=$("#ticketLines"), empty=$("#ticketEmpty"), wa=$("#ticketWa");
+    let total=0;
+    box.innerHTML=names.map(n=>{
+      const it=DATA.food.flatMap(c=>c.items).find(x=>x.name===n);
+      const amt=it.price*order[n]; total+=amt;
+      return `<div class="tline">
+        <span class="n">${n}</span>
+        <span class="mini stepper"><button data-a="-" data-n="${n}">−</button><span class="q">${order[n]}</span><button data-a="+" data-n="${n}">+</button></span>
+        <span class="a">${INR(amt)}</span>
+      </div>`;
+    }).join("");
+    box.style.display=names.length?"block":"none";
+    empty.style.display=names.length?"none":"block";
+    $("#ticketTotal").textContent=INR(total);
+    wa.disabled=!names.length; wa.style.opacity=names.length?1:.4;
+  }
+  function bump(name,d){order[name]=(order[name]||0)+d;if(order[name]<=0)delete order[name];renderList();renderTicket();}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-a]"); if(!b)return;
+    bump(b.dataset.n,b.dataset.a==="+"?1:-1);
+  });
+  tabs.addEventListener("click",e=>{
+    const t=e.target.closest(".tab"); if(!t)return;
+    cur=+t.dataset.i;
+    $$(".tab").forEach(x=>x.classList.toggle("on",x===t));
+    renderList();
+  });
+  $("#ticketWa").addEventListener("click",()=>{
+    const names=Object.keys(order); if(!names.length)return;
+    let total=0;
+    const lines=names.map(n=>{const it=DATA.food.flatMap(c=>c.items).find(x=>x.name===n);total+=it.price*order[n];return `${order[n]} x ${n} - ${INR(it.price*order[n])}`;});
+    const msg=`Hello House of Orugallu! I'd like to pre-order for my table:\n\n${lines.join("\n")}\n\nTotal: ${INR(total)}\n\nPlease confirm.`;
+    open(WA+encodeURIComponent(msg),"_blank");
+  });
+  renderList(); renderTicket();
+})();
+
+/* menu */
+(function(){
+  const nav=$("#chapters"), body=$("#menuBody");
+  nav.innerHTML=DATA.food.map((c,i)=>`<button class="chapter${i===0?" on":""}" data-t="cat${i}">${c.category}</button>`).join("");
+  body.innerHTML=DATA.food.map((c,i)=>`
+    <div class="catblock" id="cat${i}">
+      <h3>${c.category}</h3>
+      <div class="count">${c.items.length} dishes</div>
+      <div class="items">
+        ${c.items.map(it=>`<div class="mi">
+          <div class="top">
+            <i class="veg${it.veg?"":" nv"}"></i>
+            <span class="nm">${it.name}</span>
+            <span class="lead"></span>
+            <span class="pr">${INR(it.price)}</span>
+          </div>
+          ${it.desc?`<div class="ds">${it.desc}</div>`:""}
+        </div>`).join("")}
+      </div>
+    </div>`).join("");
+  nav.addEventListener("click",e=>{
+    const b=e.target.closest(".chapter"); if(!b)return;
+    document.getElementById(b.dataset.t).scrollIntoView({behavior:"smooth"});
+  });
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(en.isIntersecting){
+        $$(".chapter").forEach(c=>c.classList.toggle("on",c.dataset.t===en.target.id));
+      }
+    });
+  },{rootMargin:"-30% 0px -55% 0px"});
+  $$(".catblock").forEach(c=>obs.observe(c));
+})();
+
+/* bar reel */
+(function(){
+  const track=$("#rtrack");
+  track.innerHTML=DATA.bar.map((c,i)=>`
+    <div class="rcard">
+      <div class="num">${String(i+1).padStart(2,"0")}</div>
+      <h3>${c.category}</h3>
+      <div class="note">${c.note||"From the bar"}</div>
+      <ul>${c.items.map(([n,p])=>`<li><span>${n}</span><span>₹${p}</span></li>`).join("")}</ul>
+    </div>`).join("");
+  const pin=$("#bar"), barEl=$("#rbar"), cnt=$("#rcnt");
+  const mq=matchMedia("(max-width:900px)");
+  let top=0,span=1,maxX=0,x=0,target=0;
+  function measure(){
+    if(mq.matches||document.documentElement.classList.contains("snap")){pin.style.height="";return;}
+    const pinEl=pin.querySelector(".pin");
+    maxX=Math.max(0,track.scrollWidth-innerWidth+innerWidth*.08);
+    pin.style.height=(innerHeight+maxX)+"px";
+    top=pin.offsetTop; span=pin.offsetHeight-innerHeight;
+  }
+  function frame(){
+    if(!mq.matches){
+      target=Math.min(1,Math.max(0,(scrollY-top)/span))*-maxX;
+      x+=(target-x)*.1;
+      if(Math.abs(target-x)>.1){track.style.transform=`translateX(${x}px)`;}
+      const p=maxX?-x/maxX:0;
+      barEl.style.width=(p*100)+"%";
+      cnt.textContent=String(Math.round(p*(DATA.bar.length-1))+1).padStart(2,"0")+" / "+DATA.bar.length;
+    }else{track.style.transform="";}
+    requestAnimationFrame(frame);
+  }
+  addEventListener("resize",measure); measure(); requestAnimationFrame(frame);
+  setTimeout(measure,400);
+})();
+
+/* gallery strips */
+(function(){
+  const data=[
+    ["hero.jpg","The dining room"],
+    ["table.jpg","Table by the window"],
+    ["kebab-platter.jpg","Kebab platter"],
+    ["biryani.jpg","Dum biryani"],
+    ["starter.jpg","Starters"],
+    ["curry.jpg","Curry & naan"],
+    ["kebab-bowl.jpg","Kebab bowl"],
+    ["sign.jpg","The sign"],
+  ];
+  const row=$("#stripRow");
+  row.innerHTML=data.map((d,i)=>`
+    <div class="strip${i===0?" open":""}">
+      <img src="${d[0]}" alt="${d[1]} at House of Orugallu" loading="lazy">
+      <div class="lbl">${d[1]}</div>
+      <div class="vert">${d[1]}</div>
+    </div>`).join("");
+  row.addEventListener("click",e=>{
+    const s=e.target.closest(".strip"); if(!s)return;
+    $$(".strip").forEach(x=>x.classList.toggle("open",x===s));
+  });
+  $$(".strip").forEach(s=>s.addEventListener("mouseenter",()=>{
+    if(matchMedia("(hover:hover) and (min-width:801px)").matches)
+      $$(".strip").forEach(x=>x.classList.toggle("open",x===s));
+  }));
+})();
+
+/* booking */
+(function(){
+  const days=[];const now=new Date();
+  for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()+i);days.push(d);}
+  const fmt=d=>d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+  const dayChips=$("#dayChips");
+  dayChips.innerHTML=days.map((d,i)=>`<button class="chip${i===0?" on":""}" data-v="${i===0?"Today":i===1?"Tomorrow":fmt(d)}">${i===0?"Today":i===1?"Tmrw":fmt(d)}</button>`).join("");
+  const times=["12:30 PM","1:00 PM","1:30 PM","2:00 PM","7:00 PM","7:30 PM","8:00 PM","8:30 PM","9:00 PM","9:30 PM","10:00 PM"];
+  $("#timeChips").innerHTML=times.map((t,i)=>`<button class="chip${i===4?" on":""}" data-v="${t}">${t}</button>`).join("");
+  $("#zoneChips").innerHTML=["Lakeside","Indoor","Lounge","Bar counter"].map((z,i)=>`<button class="chip${i===0?" on":""}" data-v="${z}">${z}</button>`).join("");
+  let guests=2;
+  const state={day:"Today",time:"7:00 PM",zone:"Lakeside"};
+  function paint(){
+    $("#tkDay").textContent=state.day;
+    $("#tkTime").textContent=state.time;
+    $("#tkZone").textContent=state.zone;
+    $("#tkGuests").textContent=guests;
+    $("#gVal").textContent=guests+(guests===1?" guest":" guests");
+  }
+  function chipGroup(el,key){
+    el.addEventListener("click",e=>{
+      const c=e.target.closest(".chip"); if(!c)return;
+      el.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));
+      state[key]=c.dataset.v; paint();
+    });
+  }
+  chipGroup(dayChips,"day"); chipGroup($("#timeChips"),"time"); chipGroup($("#zoneChips"),"zone");
+  $("#gMinus").onclick=()=>{guests=Math.max(1,guests-1);paint();};
+  $("#gPlus").onclick=()=>{guests=Math.min(20,guests+1);paint();};
+  $("#bkSend").onclick=()=>{
+    const name=$("#bkName").value.trim(), phone=$("#bkPhone").value.trim();
+    let msg=`Hello House of Orugallu! I'd like to request a table:\n\nDay: ${state.day}\nTime: ${state.time}\nSeating: ${state.zone}\nGuests: ${guests}`;
+    if(name)msg+=`\nName: ${name}`;
+    if(phone)msg+=`\nPhone: ${phone}`;
+    msg+="\n\nPlease confirm my booking.";
+    open(WA+encodeURIComponent(msg),"_blank");
+  };
+  paint();
+})();
+
+/* test jump */
+if(location.hash){const el=document.querySelector(location.hash);if(el)setTimeout(()=>el.scrollIntoView({behavior:"instant"}),300);}
+
+/* reveal on scroll */
+(function(){
+  const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");obs.unobserve(en.target);}}),{threshold:.12});
+  $$(".reveal").forEach(el=>obs.observe(el));
+})();
+})();
+</script>
+</body>
+</html>
