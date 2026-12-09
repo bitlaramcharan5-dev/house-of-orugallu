@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Bar · House of Orugallu</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta property="og:image" content="logo.png">
 <meta name="description" content="House of Orugallu, Hanamkonda. Lakeside Telangana kitchen and bar: gongura, natu kodi, dum biryani, tandoor and a full bar. Open 12 noon to 2 AM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,6 +174,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   .strip .vert{writing-mode:horizontal-tb;left:16px;transform:none;bottom:50%;translate:0 50%}
   .strip.open{height:280px}
 }
+img.mark{display:block;object-fit:cover}
+img.cm{display:block;object-fit:cover}
 .pagehead{padding:150px 4vw 46px;background:var(--cream);border-bottom:3px solid var(--ink)}
 .pagehead h1{font-family:var(--anton);font-size:clamp(44px,6.4vw,92px);color:var(--red);text-transform:uppercase;line-height:.95;margin:12px 0 10px}
 .pagehead p{max-width:52ch;font-weight:600}
@@ -378,7 +383,7 @@ html.bkonly .hero,html.bkonly .ticker,html.bkonly .set,html.bkonly .kitchen,html
 <body>
 <nav class="nav">
   <div class="bar">
-    <a class="logo" href="index.html"><span class="mark">ఓ</span><span class="nm">House of<br>Orugallu</span></a>
+    <a class="logo" href="index.html"><img class="mark" src="logo.png" alt="House of Orugallu logo"><span class="nm">House of<br>Orugallu</span></a>
     <div class="links">
       <a href="index.html" data-pg="index">Home</a><a href="kitchen.html" data-pg="kitchen">Kitchen</a><a href="bar.html" class="act" data-pg="bar">Bar</a><a href="menu.html" data-pg="menu">Menu</a><a href="index.html#visit">Visit</a>
     </div>
@@ -623,7 +628,7 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
   });
   function miHtml(it){return `<div class="mi"><div class="top"><i class="veg${it.veg?"":" nv"}"></i><span class="nm">${it.name}</span><span class="lead"></span><span class="pr">${INR(it.price)}</span></div></div>`;}
   function pageHtml(p,face){
-    if(p.t==="cover")return `<div class="face ${face} coverpage"><div class="cm">ఓ</div><h3>House of<br>Orugallu</h3><div class="cs">The Menu · Hanamkonda</div></div>`;
+    if(p.t==="cover")return `<div class="face ${face} coverpage"><img class="cm" src="logo.png" alt=""><h3>House of<br>Orugallu</h3><div class="cs">The Menu · Hanamkonda</div></div>`;
     if(p.t==="photo"){const ph=PHOTOS[(p.cat.length+p.part)%PHOTOS.length];return `<div class="face ${face} photopage" style="background-image:url('${ph}');background-size:cover;background-position:center"><img src="${ph}" alt="${p.cat}" loading="eager"><div class="pl"><div class="pn">Chapter${p.of>1?` · ${p.part+1} of ${p.of}`:""}</div><div class="pc">${p.cat}</div></div></div>`;}
     return `<div class="face ${face}"><div class="pin-page listpage"><div class="lh"><b>${p.cat}</b><span>${p.of>1?`continued · ${p.part+1}/${p.of}`:"veg · non-veg"}</span></div><div class="items${p.items.length>10?" two":""}">${p.items.map(miHtml).join("")}</div></div></div>`;
   }
@@ -631,11 +636,11 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
   const bk=$("#bk");
   let leaves=`<div class="leaf" data-i="0">${pageHtml({t:"cover"},"front")}${pageHtml(spreads[0].photo,"back")}</div>`;
   for(let k=1;k<M;k++)leaves+=`<div class="leaf" data-i="${k}">${pageHtml(spreads[k-1].list,"front")}${pageHtml(spreads[k].photo,"back")}</div>`;
-  leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><div class="cm">ఓ</div><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
+  leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
   let pileL="",pileR="";
   pileL+=`<div class="bpage" data-k="0">${pageHtml(spreads[0].photo,"flat")}</div>`;
   for(let k=1;k<M;k++)pileL+=`<div class="bpage" data-k="${k}">${pageHtml(spreads[k].photo,"flat")}</div>`;
-  pileL+=`<div class="bpage" data-k="${M}"><div class="face flat coverpage"><div class="cm">ఓ</div><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
+  pileL+=`<div class="bpage" data-k="${M}"><div class="face flat coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
   pileR+=`<div class="bpage" data-k="0">${pageHtml({t:"cover"},"flat")}</div>`;
   for(let k=1;k<=M;k++)pileR+=`<div class="bpage" data-k="${k}">${pageHtml(spreads[k-1].list,"flat")}</div>`;
   bk.innerHTML=`<div id="bkL">${pileL}</div><div id="bkR">${pileR}</div>`+leaves;
