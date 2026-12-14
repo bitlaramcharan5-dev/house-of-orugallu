@@ -468,6 +468,7 @@ html,body{overflow-x:hidden}
 .nav .bar{pointer-events:auto;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 4vw 12px;max-width:1320px;margin:0 auto;background:none;border:0;border-radius:0;box-shadow:none}
 .nav .logo{display:flex;align-items:center;gap:10px}
 .nav .logo .mark{width:42px;height:42px;border-radius:0;border:1.5px solid rgba(217,164,65,.85);background:#3a0a12;display:block;object-fit:cover;flex:none}
+.nav .logo .oneline{height:42px;width:auto;display:block;flex:none}
 .nav .logo .nm{color:var(--cream);font-family:var(--anton);font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
 .nav .links{display:flex;gap:2px;align-items:center}
 .nav .links a{color:var(--cream);font-size:11px;font-weight:800;letter-spacing:.16em;padding:10px 14px;border-radius:999px;transition:.25s}
@@ -476,8 +477,8 @@ html,body{overflow-x:hidden}
 @media(max-width:900px){
   .nav .links{display:none}
   .nav .bar{gap:10px;padding:10px 4vw 9px}
-  .nav .logo .mark{width:34px;height:34px}
-  .nav .logo .nm{font-size:12px}
+  .nav .bar{justify-content:center}
+  .nav .logo .oneline{height:34px}
 }
 .hero{padding-top:calc(var(--headh) + 20px)}
 @media(max-width:900px){
@@ -519,7 +520,7 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
 <body>
 <nav class="nav">
   <div class="bar">
-    <a class="logo" href="index.html"><img class="mark" src="logo-mark.png" alt="House of Orugallu logo"><span class="nm">House of<br>Orugallu</span></a>
+    <a class="logo" href="index.html"><img class="oneline" src="logo-oneline.png" alt="House of Orugallu"></a>
     <div class="links">
       <a href="index.html" data-pg="index">Home</a><a href="kitchen.html" data-pg="kitchen">Kitchen</a><a href="bar.html" data-pg="bar">Bar</a><a href="menu.html" class="act" data-pg="menu">Menu</a><a href="index.html#visit">Visit</a>
     </div>
