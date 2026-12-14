@@ -204,6 +204,9 @@ body{padding-bottom:82px}
 .pagehead h1{font-family:var(--anton);font-size:clamp(44px,6.4vw,92px);color:var(--red);text-transform:uppercase;line-height:.95;margin:12px 0 10px}
 .pagehead p{max-width:52ch;font-weight:600}
 .nav .links a.act{color:var(--red)}
+
+.navbook{padding:9px 16px;font-size:10px;letter-spacing:.12em;box-shadow:0 3px 0 var(--ink)}
+@media(max-width:900px){.navbook{padding:9px 13px;font-size:9px}}
 </style>
 <style>
 /* reel */
@@ -547,8 +550,9 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
   <div class="bar">
     <a class="logo" href="index.html"><img class="oneline" src="logo-banner.png" alt="House of Orugallu"></a>
     <div class="links">
-      <a href="index.html" class="act" data-pg="index">Home</a><a href="kitchen.html" data-pg="kitchen">Kitchen</a><a href="bar.html" data-pg="bar">Bar</a><a href="menu.html" data-pg="menu">Menu</a><a href="index.html#visit">Visit</a>
+      <a href="index.html" class="act" data-pg="index">Home</a><a href="kitchen.html" data-pg="kitchen">Kitchen</a><a href="bar.html" data-pg="bar">Bar</a><a href="events.html" data-pg="events">Events</a><a href="menu.html" data-pg="menu">Menu</a>
     </div>
+      <a class="btn btn-y navbook" href="booking.html">Book</a>
   </div>
 </nav>
 
@@ -556,8 +560,8 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
   <a href="index.html" class="act" data-pg="index">Home</a>
   <a href="kitchen.html" data-pg="kitchen">Kitchen</a>
   <a href="bar.html" data-pg="bar">Bar</a>
+  <a href="events.html" data-pg="events">Events</a>
   <a href="menu.html" data-pg="menu">Menu</a>
-  <a href="booking.html" data-pg="booking">Book</a>
 </nav>
 <header class="hero" id="top">
   <div class="hinfo">
@@ -657,7 +661,7 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
 <footer>
   <div class="wrap">
     <div class="word">House of Orugallu</div>
-    <div class="fnav"><a href="kitchen.html">Pre-order</a><a href="kitchen.html">Kitchen</a><a href="bar.html">Bar</a><a href="menu.html">Menu</a><a href="booking.html">Book</a><a href="index.html#visit">Visit</a></div>
+    <div class="fnav"><a href="index.html">Home</a><a href="kitchen.html">Kitchen</a><a href="bar.html">Bar</a><a href="events.html">Events</a><a href="menu.html">Menu</a></div>
     <div class="credit">Demo website by <b>Bitla's Production</b></div>
   </div>
 </footer>
