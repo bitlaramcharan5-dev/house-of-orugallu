@@ -503,6 +503,9 @@ html,body{overflow-x:hidden}
 .corp .fact{border-left:2px solid rgba(217,164,65,.5);padding-left:15px}
 .corp .fact b{display:block;color:var(--cream);font-weight:800;font-size:15px}
 .corp .fact span{color:#d8c3a8;font-size:13px}
+.corp .side{display:flex;flex-direction:column;gap:18px}
+.corp .shot{margin:0;border:1px solid rgba(217,164,65,.45);border-radius:16px;overflow:hidden;background:#2b070f;box-shadow:0 16px 38px rgba(0,0,0,.38)}
+.corp .shot img{display:block;width:100%;height:auto;aspect-ratio:640/400}
 .corp .lines{display:flex;flex-direction:column;gap:12px}
 .corp .lines .lbl{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(217,164,65,.85);font-weight:800}
 .corp .lines a.tel{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(217,164,65,.07);border:1px solid rgba(217,164,65,.45);border-radius:16px;padding:15px 18px;color:var(--cream);font-weight:800;text-decoration:none;transition:background .25s,border-color .25s}
@@ -616,11 +619,14 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
         <div class="fact"><b>The bar stays open through the afternoon</b><span>Kitchen and bar, 12 noon to 2 AM.</span></div>
       </div>
     </div>
+    <div class="side">
+    <figure class="shot"><img src="corporate-lunch.webp" width="640" height="400" alt="A corporate lunch table at House of Orugallu" loading="lazy" decoding="async"></figure>
     <div class="lines">
       <div class="lbl">Reservation lines</div>
       <a class="tel" href="tel:+919177194888"><span class="n">+91 91771 94888</span><span class="go">Call</span></a>
       <a class="tel" href="tel:+917674064940"><span class="n">+91 76740 64940</span><span class="go">Call</span></a>
       <div class="note">Call either line and tell us the headcount and the time. Corporate lunch reservations as published on <a href="https://www.instagram.com/house.of.orugallu/" target="_blank" rel="noopener">@house.of.orugallu</a>.</div>
+    </div>
     </div>
   </div>
 </section>
