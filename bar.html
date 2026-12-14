@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{if(sessionStorage.getItem('oru-intro')){document.documentElement.className+=' no-intro'}else{sessionStorage.setItem('oru-intro','1')}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Bar · House of Orugallu</title>
@@ -456,15 +457,66 @@ html,body{overflow-x:hidden}
 .combo .tag,.mood .mb .day,.mood .day,.ocard .obadge,.vrow .ic{background-image:linear-gradient(135deg,#f7dd72 0%,#e3ac1e 55%,#c28e12 100%)}
 .btn-y,.nextpg a{border-color:#e8c14d;box-shadow:0 4px 0 var(--ink),0 0 10px rgba(232,193,77,.35)}
 </style>
+<style id="apphead">
+/* ---- app header with royal gold valance ---- */
+:root{--valh:64px;--headh:126px}
+@media(max-width:900px){:root{--valh:44px;--headh:104px}}
+.nav{display:block;position:fixed;top:0;left:0;right:0;z-index:80;pointer-events:none;background:linear-gradient(180deg,#4d0f1b 0%,#430c17 58%,#390a12 100%);border-bottom:1px solid rgba(217,164,65,.42);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.nav .valance{position:absolute;left:0;right:0;top:0;height:var(--valh);background:url(gold-curtain-band.png) repeat-x 0 0;background-size:auto 100%;pointer-events:none}
+.nav .bar{pointer-events:auto;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:calc(var(--valh) + 10px) 4vw 12px;max-width:1320px;margin:0 auto;background:none;border:0;border-radius:0;box-shadow:none}
+.nav .logo{display:flex;align-items:center;gap:10px}
+.nav .logo .mark{width:42px;height:42px;border-radius:0;border:1.5px solid rgba(217,164,65,.85);background:#3a0a12;display:block;object-fit:cover;flex:none}
+.nav .logo .nm{color:var(--cream);font-family:var(--anton);font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+.nav .links{display:flex;gap:2px;align-items:center}
+.nav .links a{color:var(--cream);font-size:11px;font-weight:800;letter-spacing:.16em;padding:10px 14px;border-radius:999px;transition:.25s}
+.nav .links a:hover{background:var(--gold);color:var(--wine)}
+.nav .links a.act{color:var(--gold)}
+@media(max-width:900px){
+  .nav .links{display:none}
+  .nav .bar{gap:10px;padding:calc(var(--valh) + 8px) 4vw 9px}
+  .nav .logo .mark{width:34px;height:34px}
+  .nav .logo .nm{font-size:12px}
+}
+.hero{padding-top:calc(var(--headh) + 20px)}
+@media(max-width:900px){
+  .hero{padding-top:calc(var(--headh) + 12px)}
+  .pagehead{padding-top:calc(var(--headh) + 26px)}
+}
+/* ---- brand plate where the signboard photo was ---- */
+.visit .ph.brandplate{aspect-ratio:739/1600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vw,30px);padding:8% 10%;position:relative;background:radial-gradient(ellipse at 50% 42%,#5a1220 0%,#430c17 58%,#320810 100%)}
+.visit .ph.brandplate::after{content:"";position:absolute;inset:16px;border:1px solid rgba(217,164,65,.45);border-radius:12px;pointer-events:none}
+.visit .ph.brandplate img{width:100%;height:auto;display:block}
+.visit .ph.brandplate .bptag{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.5vw,18px);color:rgba(217,164,65,.92);text-align:center;line-height:1.55}
+/* ---- curtain opening intro ---- */
+.intro{position:fixed;inset:0;z-index:300;background:#430c17;overflow:hidden;display:grid;place-items:center;animation:introFade .55s ease 1.6s forwards}
+.intro .ipanel{position:absolute;top:0;bottom:0;width:50.4%;z-index:3;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0) 14%,rgba(0,0,0,0) 86%,rgba(0,0,0,.6)),
+    repeating-linear-gradient(90deg,#6f4c12 0,#ab7c22 13px,#e2bb60 26px,#ab7c22 39px,#6f4c12 52px);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.45)}
+.intro .ipanel.l{border-right:2px solid rgba(255,228,158,.45)}
+.intro .ipanel.r{border-left:2px solid rgba(255,228,158,.45)}
+.intro .ipanel.l{left:0;animation:introL 1s cubic-bezier(.62,.02,.3,1) .32s forwards}
+.intro .ipanel.r{right:0;animation:introR 1s cubic-bezier(.62,.02,.3,1) .32s forwards}
+.intro .ilogo{position:relative;z-index:2;width:min(56vw,360px);opacity:0;transform:scale(.9);animation:introLogo 1s ease .26s forwards}
+.intro .ilogo img{width:100%;display:block;filter:drop-shadow(0 16px 36px rgba(0,0,0,.55))}
+.intro .ival{position:absolute;top:0;left:0;right:0;height:clamp(52px,7vw,88px);z-index:4;background:url(gold-curtain-band.png) repeat-x 0 0;background-size:auto 100%}
+@keyframes introL{to{transform:translateX(-103%)}}
+@keyframes introR{to{transform:translateX(103%)}}
+@keyframes introLogo{to{opacity:1;transform:scale(1)}}
+@keyframes introFade{to{opacity:0;visibility:hidden}}
+html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
+@media(prefers-reduced-motion:reduce){.intro{display:none!important}}
+</style>
 </head>
 <body>
 <nav class="nav">
+  <div class="valance" aria-hidden="true"></div>
   <div class="bar">
-    <a class="logo" href="index.html"><img class="mark" src="logo.png" alt="House of Orugallu logo"><span class="nm">House of<br>Orugallu</span></a>
+    <a class="logo" href="index.html"><img class="mark" src="logo-mark.png" alt="House of Orugallu logo"><span class="nm">House of<br>Orugallu</span></a>
     <div class="links">
       <a href="index.html" data-pg="index">Home</a><a href="kitchen.html" data-pg="kitchen">Kitchen</a><a href="bar.html" class="act" data-pg="bar">Bar</a><a href="menu.html" data-pg="menu">Menu</a><a href="index.html#visit">Visit</a>
     </div>
-    <a class="btn btn-y" href="booking.html">Book a table</a>
   </div>
 </nav>
 
@@ -645,7 +697,7 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
 /* strips */
 (function(){
   if(!$("#stripRow"))return;
-  const data=[["hero.jpg","The dining room"],["strip-spread.jpg","The full spread"],["kebab-platter.jpg","Kebab platter"],["biryani.jpg","Dum biryani"],["starter.jpg","Starters"],["curry.jpg","Curry & naan"],["kebab-bowl.jpg","Kebab bowl"],["sign.jpg","The sign"]];
+  const data=[["hero.jpg","The dining room"],["strip-spread.jpg","The full spread"],["kebab-platter.jpg","Kebab platter"],["biryani.jpg","Dum biryani"],["starter.jpg","Starters"],["curry.jpg","Curry & naan"],["kebab-bowl.jpg","Kebab bowl"]];
   const row=$("#stripRow");
   row.innerHTML=data.map((d,i)=>`<div class="strip${i===0?" open":""}"><img src="${d[0]}" alt="${d[1]} at House of Orugallu" loading="lazy"><div class="lbl">${d[1]}</div><div class="vert">${d[1]}</div></div>`).join("");
   row.addEventListener("click",e=>{const s=e.target.closest(".strip");if(!s)return;$$(".strip").forEach(x=>x.classList.toggle("open",x===s));});
@@ -827,7 +879,6 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
     ["Every day","Dum biryani","biryani.jpg","Sealed, slow, opened at the table."],
     ["Evenings","Starter hour","starter.jpg","Small plates before the main event."],
     ["Weekends","Curry & naan","curry.jpg","The comfort order that never misses."],
-    ["Anytime","Signboard selfies","sign.jpg","You can't miss the red totem."],
   ];
   const card=m=>`<div class="mood"><div class="mph"><img src="${m[2]}" alt="${m[1]}" loading="lazy"></div><div class="mb"><span class="day">${m[0]}</span><b>${m[1]}</b><span class="ar">→</span></div><div class="md">${m[3]}</div></div>`;
   $("#moodTrack").innerHTML=moods.map(card).join("")+moods.map(card).join("");
@@ -872,5 +923,12 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
 })();
 })();
 </script>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="ipanel l"></div>
+  <div class="ipanel r"></div>
+  <div class="ilogo"><img src="logo-lockup.png" alt=""></div>
+  <div class="ival"></div>
+</div>
+<script>(function(){var d=document.documentElement;function done(){d.classList.add('intro-done')}['click','touchstart','keydown','wheel'].forEach(function(e){window.addEventListener(e,done,{once:true,passive:true})});setTimeout(done,2600)})();</script>
 </body>
 </html>
