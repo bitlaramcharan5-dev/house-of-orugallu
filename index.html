@@ -493,6 +493,25 @@ html,body{overflow-x:hidden}
 .visit .ph.brandplate .bptag{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.5vw,18px);color:rgba(217,164,65,.92);text-align:center;line-height:1.55}
 .visit .ph.brandplate .bprule{width:44%;height:1px;background:linear-gradient(90deg,rgba(217,164,65,0),rgba(217,164,65,.7),rgba(217,164,65,0))}
 .visit .ph.brandplate .bploc{font-size:clamp(9px,1vw,11px);letter-spacing:.26em;text-transform:uppercase;color:rgba(217,164,65,.72);font-weight:700;text-align:center}
+/* ---- corporate lunches ---- */
+.corp{position:relative;background:radial-gradient(ellipse at 50% 0%,#5a1220 0%,#430c17 58%,#390a12 100%);border-top:1px solid rgba(217,164,65,.34);border-bottom:1px solid rgba(217,164,65,.34);padding:clamp(54px,7vw,96px) 0}
+.corp .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,4vw,64px);align-items:center}
+.corp .kick{color:var(--gold)}
+.corp h2{font-size:clamp(34px,4.6vw,66px);color:var(--cream);margin:10px 0 16px;line-height:1.03}
+.corp .lead{color:#ead8bd;font-weight:600;max-width:54ch}
+.corp .facts{display:flex;flex-direction:column;gap:16px;margin-top:26px}
+.corp .fact{border-left:2px solid rgba(217,164,65,.5);padding-left:15px}
+.corp .fact b{display:block;color:var(--cream);font-weight:800;font-size:15px}
+.corp .fact span{color:#d8c3a8;font-size:13px}
+.corp .lines{display:flex;flex-direction:column;gap:12px}
+.corp .lines .lbl{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(217,164,65,.85);font-weight:800}
+.corp .lines a.tel{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(217,164,65,.07);border:1px solid rgba(217,164,65,.45);border-radius:16px;padding:15px 18px;color:var(--cream);font-weight:800;text-decoration:none;transition:background .25s,border-color .25s}
+.corp .lines a.tel:hover{background:rgba(217,164,65,.15);border-color:var(--gold)}
+.corp .lines a.tel .n{font-family:'Playfair Display',serif;font-size:clamp(19px,2vw,25px);color:var(--gold);letter-spacing:.01em}
+.corp .lines a.tel .go{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,233,210,.85)}
+.corp .lines .note{color:#d8c3a8;font-size:12.5px;line-height:1.6;max-width:36ch}
+.corp .lines .note a{color:rgba(217,164,65,.95);text-decoration:none;border-bottom:1px solid rgba(217,164,65,.4)}
+@media(max-width:900px){.corp .wrap{grid-template-columns:1fr;gap:30px}.corp h2{font-size:clamp(30px,8vw,52px)}}
 /* ---- curtain opening intro ---- */
 .intro{position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at 50% 45%,#5a1220 0%,#430c17 62%,#320810 100%);overflow:hidden;display:grid;place-items:center;animation:introFade .55s ease 1.6s forwards}
 .intro .ipanel{position:absolute;top:0;bottom:0;width:51%;z-index:3;overflow:hidden;
@@ -583,6 +602,27 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
     </div>
   </div>
   <div class="mood-track" id="moodTrack"></div>
+</section>
+
+<section class="corp" id="corporate">
+  <div class="wrap reveal">
+    <div>
+      <div class="kick">Corporate lunches</div>
+      <h2>Long tables for the team.</h2>
+      <p class="lead">Corporate lunches are open for reservations: long tables for the team, a fixed menu of Telangana plates, and a bar that stays open through the afternoon.</p>
+      <div class="facts">
+        <div class="fact"><b>Long tables for the team</b><span>Seated together, at one long table.</span></div>
+        <div class="fact"><b>A fixed menu of Telangana plates</b><span>The kitchen sets the menu; you bring the headcount.</span></div>
+        <div class="fact"><b>The bar stays open through the afternoon</b><span>Kitchen and bar, 12 noon to 2 AM.</span></div>
+      </div>
+    </div>
+    <div class="lines">
+      <div class="lbl">Reservation lines</div>
+      <a class="tel" href="tel:+919177194888"><span class="n">+91 91771 94888</span><span class="go">Call</span></a>
+      <a class="tel" href="tel:+917674064940"><span class="n">+91 76740 64940</span><span class="go">Call</span></a>
+      <div class="note">Call either line and tell us the headcount and the time. Corporate lunch reservations as published on <a href="https://www.instagram.com/house.of.orugallu/" target="_blank" rel="noopener">@house.of.orugallu</a>.</div>
+    </div>
+  </div>
 </section>
 
 <section class="visit" id="visit">
