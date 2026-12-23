@@ -216,7 +216,7 @@ body{padding-bottom:82px}
 .reel .mega b{color:var(--red);-webkit-text-stroke:0}
 .rtrack{display:flex;gap:22px;padding:0 4vw;will-change:transform;width:max-content}
 .rprog .rhint{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold);white-space:nowrap}
-@media(min-width:901px){.rprog .cnt{font-size:13px;letter-spacing:.1em;color:var(--gold)}}
+@media(min-width:901px){.rprog .rhint{font-size:11px}.reel .pin{padding:56px 0 24px}.reel .mega{margin-bottom:16px}.rcard li{padding:3px 0}}
 .rcard{flex:none;width:min(300px,74vw);background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:0 7px 0 var(--ink)}
 .rcard .num{font-family:var(--anton);font-size:56px;color:transparent;-webkit-text-stroke:2px var(--red);line-height:1}
 .rcard h3{font-family:var(--anton);font-size:26px;text-transform:uppercase;color:var(--red);margin:10px 0 2px}
@@ -224,10 +224,13 @@ body{padding-bottom:82px}
 .rcard ul{list-style:none}
 .rcard li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1.5px dashed rgba(74,44,28,.3);font-size:13px;font-weight:600}
 .rcard li span:last-child{font-family:var(--anton);color:var(--red);white-space:nowrap;font-weight:400}
-.rprog{display:flex;align-items:center;gap:16px;padding:0 4vw;margin-top:30px}
+.rprog{display:flex;align-items:center;gap:14px;padding:0 4vw;margin:0 0 16px}
 .rprog .bar{flex:1;height:6px;background:rgba(74,44,28,.15);border:2px solid var(--ink);border-radius:99px;position:relative;overflow:hidden}
 .rprog .bar i{position:absolute;inset:0 auto 0 0;background:var(--red);width:0%}
 .rprog .cnt{font-family:var(--anton);color:var(--red);font-size:16px}
+.reel .rprog .cnt,.reel .rprog .rhint{color:var(--gold)}
+.reel .rprog .bar{background:rgba(243,233,210,.16);border-color:rgba(243,233,210,.45)}
+.reel .rprog .bar i{background:var(--gold)}
 .ribbon{padding:8px 0 0}
 .ribbon svg{width:100%;height:80px;display:block}
 .ribbon text{font-family:var(--anton);font-size:34px;fill:var(--red);letter-spacing:.18em;text-transform:uppercase}
@@ -547,12 +550,12 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
   <div class="pin">
     <div class="ribbon"><svg viewBox="0 0 1200 80" preserveAspectRatio="none"><path id="wave" d="M0,40 Q150,10 300,40 T600,40 T900,40 T1200,40" fill="none"/><text><textPath href="#wave" id="waveText"></textPath></text></svg></div>
     <div class="mega anton">Poured <b>late.</b></div>
-    <div class="rtrack" id="rtrack"></div>
     <div class="rprog">
-      <div class="bar"><i id="rbar"></i></div>
       <div class="cnt" id="rcnt">01 / 10</div>
       <div class="rhint">Scroll to explore →</div>
+      <div class="bar"><i id="rbar"></i></div>
     </div>
+    <div class="rtrack" id="rtrack"></div>
   </div>
 </section>
 
