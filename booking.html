@@ -569,7 +569,7 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
           <div class="r"><span>Seating</span><span id="tkZone">—</span></div>
           <div class="r"><span>Guests</span><span id="tkGuests">2</span></div>
           <button class="btn btn-r" id="bkSend">Request on WhatsApp</button>
-          <span class="alt">or call <a href="tel:+917799446403">+91 77994 46403</a> · noon – 2 AM</span>
+          <span class="alt">or call <a href="tel:+919177194888">+91 91771 94888</a> · noon – 2 AM</span>
         </div>
       </div>
     </div>
@@ -582,7 +582,7 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
       <div class="kick">Visit</div>
       <h2 class="anton">Find us by the lake</h2>
       <div class="vrow"><div class="ic">◈</div><div><b>5/1, Prashanthnagar Colony</b><span>Hanamkonda, Telangana 506004</span></div></div>
-      <div class="vrow"><div class="ic">✆</div><div><b><a href="tel:+917799446403">+91 77994 46403</a></b><span>Call for tables and takeaway</span></div></div>
+      <div class="vrow"><div class="ic">✆</div><div><b><a href="tel:+919177194888">+91 91771 94888</a></b><span>Call for tables and takeaway</span></div></div>
       <div class="vrow"><div class="ic">◷</div><div><b>12 noon – 2 AM</b><span>Kitchen and bar, every day</span></div></div>
       <div class="socialline">
         <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=HOUSE+OF+ORUGALLU&query_place_id=ChIJHUqoFK9PMzoR5CXnNT_9K6g" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle fill="#fff" cx="12" cy="9" r="2.6"/></svg><span>Google Maps</span></a>
@@ -614,7 +614,7 @@ if(location.search.includes("snap"))document.documentElement.classList.add("snap
 if(location.search.includes("tail"))document.documentElement.classList.add("tail");if(location.search.includes("bkonly"))document.documentElement.classList.add("bkonly");
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const INR=n=>"₹"+n.toLocaleString("en-IN");
-const WA="https://wa.me/917799446403?text=";
+const WA="https://wa.me/919177194888?text=";
 const PHOTOS=["biryani.jpg","starter.jpg","curry.jpg","kebab-bowl.jpg","kebab-platter.jpg"];
 
 /* open now */
@@ -808,11 +808,11 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
   const bk=$("#bk");
   let leaves=`<div class="leaf" data-i="0">${pageHtml({t:"cover"},"front")}${pageHtml(spreads[0].photo,"back")}</div>`;
   for(let k=1;k<M;k++)leaves+=`<div class="leaf" data-i="${k}">${pageHtml(spreads[k-1].list,"front")}${pageHtml(spreads[k].photo,"back")}</div>`;
-  leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
+  leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 91771 94888</div></div></div>`;
   let pileL="",pileR="";
   pileL+=`<div class="bpage" data-k="0">${pageHtml(spreads[0].photo,"flat")}</div>`;
   for(let k=1;k<M;k++)pileL+=`<div class="bpage" data-k="${k}">${pageHtml(spreads[k].photo,"flat")}</div>`;
-  pileL+=`<div class="bpage" data-k="${M}"><div class="face flat coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
+  pileL+=`<div class="bpage" data-k="${M}"><div class="face flat coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 91771 94888</div></div></div>`;
   pileR+=`<div class="bpage" data-k="0">${pageHtml({t:"cover"},"flat")}</div>`;
   for(let k=1;k<=M;k++)pileR+=`<div class="bpage" data-k="${k}">${pageHtml(spreads[k-1].list,"flat")}</div>`;
   bk.innerHTML=`<div id="bkL">${pileL}</div><div id="bkR">${pileR}</div>`+leaves;

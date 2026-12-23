@@ -215,6 +215,8 @@ body{padding-bottom:82px}
 .reel .mega{font-size:clamp(60px,10vw,160px);color:transparent;-webkit-text-stroke:2.5px var(--red);padding:0 4vw;line-height:.9;margin-bottom:26px}
 .reel .mega b{color:var(--red);-webkit-text-stroke:0}
 .rtrack{display:flex;gap:22px;padding:0 4vw;will-change:transform;width:max-content}
+.rprog .rhint{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold);white-space:nowrap}
+@media(min-width:901px){.rprog .cnt{font-size:13px;letter-spacing:.1em;color:var(--gold)}}
 .rcard{flex:none;width:min(300px,74vw);background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:0 7px 0 var(--ink)}
 .rcard .num{font-family:var(--anton);font-size:56px;color:transparent;-webkit-text-stroke:2px var(--red);line-height:1}
 .rcard h3{font-family:var(--anton);font-size:26px;text-transform:uppercase;color:var(--red);margin:10px 0 2px}
@@ -549,6 +551,7 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
     <div class="rprog">
       <div class="bar"><i id="rbar"></i></div>
       <div class="cnt" id="rcnt">01 / 10</div>
+      <div class="rhint">Scroll to explore →</div>
     </div>
   </div>
 </section>
@@ -560,7 +563,7 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
         <span class="otag" id="oTag">Bar special</span>
         <h3 id="oTitle">Beer Tower · 3 L</h3>
         <p id="oDesc">Three litres of draught for the table. The lakeside way to settle in for the evening.</p>
-        <div class="hrow" style="margin:8px 0 0"><span class="price-pill" id="oPrice">₹1,499</span><a class="btn btn-y" href="tel:+917799446403">Call to book</a></div>
+        <div class="hrow" style="margin:8px 0 0"><span class="price-pill" id="oPrice">₹1,499</span><a class="btn btn-y" href="tel:+919177194888">Call to book</a></div>
       </div>
       <div class="oph">
         <img id="oImg" src="bar-tower.jpg" alt="House of Orugallu special">
@@ -588,7 +591,7 @@ if(location.search.includes("snap"))document.documentElement.classList.add("snap
 if(location.search.includes("tail"))document.documentElement.classList.add("tail");if(location.search.includes("bkonly"))document.documentElement.classList.add("bkonly");
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const INR=n=>"₹"+n.toLocaleString("en-IN");
-const WA="https://wa.me/917799446403?text=";
+const WA="https://wa.me/919177194888?text=";
 const PHOTOS=["biryani.jpg","starter.jpg","curry.jpg","kebab-bowl.jpg","kebab-platter.jpg"];
 
 /* open now */
@@ -782,11 +785,11 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
   const bk=$("#bk");
   let leaves=`<div class="leaf" data-i="0">${pageHtml({t:"cover"},"front")}${pageHtml(spreads[0].photo,"back")}</div>`;
   for(let k=1;k<M;k++)leaves+=`<div class="leaf" data-i="${k}">${pageHtml(spreads[k-1].list,"front")}${pageHtml(spreads[k].photo,"back")}</div>`;
-  leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
+  leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 91771 94888</div></div></div>`;
   let pileL="",pileR="";
   pileL+=`<div class="bpage" data-k="0">${pageHtml(spreads[0].photo,"flat")}</div>`;
   for(let k=1;k<M;k++)pileL+=`<div class="bpage" data-k="${k}">${pageHtml(spreads[k].photo,"flat")}</div>`;
-  pileL+=`<div class="bpage" data-k="${M}"><div class="face flat coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
+  pileL+=`<div class="bpage" data-k="${M}"><div class="face flat coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 91771 94888</div></div></div>`;
   pileR+=`<div class="bpage" data-k="0">${pageHtml({t:"cover"},"flat")}</div>`;
   for(let k=1;k<=M;k++)pileR+=`<div class="bpage" data-k="${k}">${pageHtml(spreads[k-1].list,"flat")}</div>`;
   bk.innerHTML=`<div id="bkL">${pileL}</div><div id="bkR">${pileR}</div>`+leaves;

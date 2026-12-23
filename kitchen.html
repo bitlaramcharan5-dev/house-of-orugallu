@@ -103,6 +103,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 /* set your table */
 .set{background:var(--paper);padding:90px 0;border-bottom:3px solid var(--ink)}
 .set .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+@media(min-width:901px){.set .head{align-items:flex-start}.set .head h2{margin-top:-6px}}
 .set h2{font-size:clamp(44px,6vw,92px);color:var(--red);text-align:right;line-height:.92}
 .set .grid{display:grid;grid-template-columns:1fr 340px;gap:34px;align-items:start}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
@@ -559,7 +560,7 @@ html.no-intro .intro,html.intro-done .intro,html.snap .intro{display:none}
         <div class="lines" id="ticketLines" style="display:none"></div>
         <div class="total"><span class="t">Total</span><span class="v" id="ticketTotal">₹0</span></div>
         <button class="btn btn-y" id="ticketWa" disabled style="opacity:.45">Order with my booking</button>
-        <div class="note">Sends on WhatsApp · or call <a href="tel:+917799446403">+91 77994 46403</a></div>
+        <div class="note">Sends on WhatsApp · or call <a href="tel:+919177194888">+91 91771 94888</a></div>
       </aside>
     </div>
   </div>
@@ -604,7 +605,7 @@ if(location.search.includes("snap"))document.documentElement.classList.add("snap
 if(location.search.includes("tail"))document.documentElement.classList.add("tail");if(location.search.includes("bkonly"))document.documentElement.classList.add("bkonly");
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const INR=n=>"₹"+n.toLocaleString("en-IN");
-const WA="https://wa.me/917799446403?text=";
+const WA="https://wa.me/919177194888?text=";
 const PHOTOS=["biryani.jpg","starter.jpg","curry.jpg","kebab-bowl.jpg","kebab-platter.jpg"];
 
 /* open now */
@@ -798,11 +799,11 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
   const bk=$("#bk");
   let leaves=`<div class="leaf" data-i="0">${pageHtml({t:"cover"},"front")}${pageHtml(spreads[0].photo,"back")}</div>`;
   for(let k=1;k<M;k++)leaves+=`<div class="leaf" data-i="${k}">${pageHtml(spreads[k-1].list,"front")}${pageHtml(spreads[k].photo,"back")}</div>`;
-  leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
+  leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 91771 94888</div></div></div>`;
   let pileL="",pileR="";
   pileL+=`<div class="bpage" data-k="0">${pageHtml(spreads[0].photo,"flat")}</div>`;
   for(let k=1;k<M;k++)pileL+=`<div class="bpage" data-k="${k}">${pageHtml(spreads[k].photo,"flat")}</div>`;
-  pileL+=`<div class="bpage" data-k="${M}"><div class="face flat coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
+  pileL+=`<div class="bpage" data-k="${M}"><div class="face flat coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 91771 94888</div></div></div>`;
   pileR+=`<div class="bpage" data-k="0">${pageHtml({t:"cover"},"flat")}</div>`;
   for(let k=1;k<=M;k++)pileR+=`<div class="bpage" data-k="${k}">${pageHtml(spreads[k-1].list,"flat")}</div>`;
   bk.innerHTML=`<div id="bkL">${pileL}</div><div id="bkR">${pileR}</div>`+leaves;
