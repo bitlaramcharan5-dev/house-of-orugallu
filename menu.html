@@ -28,7 +28,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font-family:var(--arch);font-size:15px;line-height:1.5;overflow-x:hidden}
+body{background:var(--cream);color:var(--ink);font-family:var(--arch);font-size:15px;line-height:1.5;overflow-x:hidden;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -308,6 +308,25 @@ body{padding-bottom:82px}
   .photopage img{position:static;height:220px}
   .booknav{display:none}
   .listpage .items.two{columns:1}
+}
+
+/* static book fallback: used whenever the pinned page-turn cannot run */
+html.bkflat .bookstage{height:auto!important}
+html.bkflat .bookwrap{position:static;height:auto;perspective:none}
+html.bkflat .bk{width:min(1040px,92vw);height:auto;transform-style:flat;transform:none!important}
+html.bkflat .leaf{display:block!important;position:static;width:100%;height:auto;transform:none!important;margin-bottom:22px}
+html.bkflat #bkL,html.bkflat #bkR{display:none!important}
+html.bkflat .face,html.bkflat .face.back{position:relative;inset:auto;backface-visibility:visible;transform:none!important;visibility:visible!important;border-radius:14px;min-height:0;overflow:hidden}
+html.bkflat .booknav{display:none}
+html.bkflat .listpage{max-height:none;height:auto}
+html.bkflat .listpage .items{overflow:visible;flex:none}
+html.bkflat .photopage{min-height:240px}
+html.bkflat .photopage img{position:static;height:240px;width:100%;object-fit:cover}
+@media(min-width:901px){
+  html.bkflat .leaf{display:grid!important;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  html.bkflat .face{min-height:520px}
+  html.bkflat .photopage img{position:absolute;inset:0;height:100%}
+  html.bkflat .photopage .pl{padding:26px}
 }
 
 /* fire & steam wipe */
@@ -750,8 +769,15 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
 /* menu book */
 (function(){
   if(!$("#bk"))return;
+  const bk0=$("#bk");
+  const foods=(typeof DATA!=="undefined"&&DATA.food)?DATA.food:[];
+  if(!foods.length){
+    document.documentElement.classList.add("bkflat");
+    bk0.innerHTML='<div class="leaf"><div class="face"><div class="pin-page listpage"><div class="lh"><b>The menu</b><span>call us</span></div><div class="items"><div class="mi"><div class="top"><span class="nm">The menu did not load. Please refresh the page, or call +91 91771 94888.</span></div></div></div></div></div></div>';
+    return;
+  }
   const spreads=[];
-  DATA.food.forEach(c=>{
+  foods.forEach(c=>{
     const chunks=[];
     for(let i=0;i<c.items.length;i+=20)chunks.push(c.items.slice(i,i+20));
     chunks.forEach((ch,k)=>{
@@ -765,7 +791,7 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
     return `<div class="face ${face}"><div class="pin-page listpage"><div class="lh"><b>${p.cat}</b><span>${p.of>1?`continued · ${p.part+1}/${p.of}`:"veg · non-veg"}</span></div><div class="items${p.items.length>10?" two":""}">${p.items.map(miHtml).join("")}</div></div></div>`;
   }
   const M=spreads.length,L=M+1;
-  const bk=$("#bk");
+  const bk=bk0;
   let leaves=`<div class="leaf" data-i="0">${pageHtml({t:"cover"},"front")}${pageHtml(spreads[0].photo,"back")}</div>`;
   for(let k=1;k<M;k++)leaves+=`<div class="leaf" data-i="${k}">${pageHtml(spreads[k-1].list,"front")}${pageHtml(spreads[k].photo,"back")}</div>`;
   leaves+=`<div class="leaf" data-i="${M}">${pageHtml(spreads[M-1].list,"front")}<div class="face back coverpage"><img class="cm" src="logo.png" alt=""><h3>See you<br>by the lake</h3><div class="cs">Noon – 2 AM · +91 77994 46403</div></div></div>`;
@@ -781,16 +807,38 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
   const stage=$("#bookstage"),sec=$("#menu");
   const mq=matchMedia("(max-width:900px)");
   const snap=document.documentElement.classList.contains("snap");
+  const root=document.documentElement;
+  const wrap=bk.parentElement;
+  let flat=false;
   let top=0,span=1,p=0,targetP=0;
   function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
   function measure(){
-    if(mq.matches||snap){stage.style.height="";return;}
+    if(mq.matches||snap||flat){stage.style.height="";return;}
     stage.style.height=(innerHeight*(1+L*0.55))+"px";
     top=stage.offsetTop;span=stage.offsetHeight-innerHeight;
   }
+  /* the page-turn needs the book to stay pinned while the stage scrolls past.
+     position:sticky cannot pin inside a scroll container, so check the ancestors first
+     and fall back to the static book when pinning is not possible */
+  function canPin(){
+    const b=getComputedStyle(document.body);
+    if(b.overflowY!=="visible"&&b.overflowY!=="clip")return false;
+    let el=wrap.parentElement;
+    while(el&&el!==document.body){const cs=getComputedStyle(el);if(cs.overflowX!=="visible"||cs.overflowY!=="visible")return false;el=el.parentElement;}
+    return true;
+  }
+  function setFlat(){flat=true;root.classList.add("bkflat");measure();paint();}
+  /* last resort: if the book ever leaves the screen while its section is on screen, show the static book */
+  let ticks=0;
+  function watchdog(){
+    if(flat||mq.matches||snap||!span)return;
+    if(scrollY<top+40||scrollY>top+span-40)return;
+    const r=wrap.getBoundingClientRect();
+    if(r.bottom<40||r.top>innerHeight-40)setFlat();
+  }
   const bookParam=(location.search.match(/book=([\d.]+)/)||[])[1];
   function paint(){
-    if(mq.matches){leafEls.forEach(el=>{el.style.display="";el.style.transform="";el.style.visibility="";const f=el.children[0],b=el.children[1];if(f)f.style.visibility="";if(b)b.style.visibility="";});pagesL.forEach(el=>el.style.display="");pagesR.forEach(el=>el.style.display="");return;}
+    if(mq.matches||flat){leafEls.forEach(el=>{el.style.display="";el.style.transform="";el.style.visibility="";const f=el.children[0],b=el.children[1];if(f)f.style.visibility="";if(b)b.style.visibility="";});pagesL.forEach(el=>el.style.display="");pagesR.forEach(el=>el.style.display="");return;}
     if(snap){if(bookParam==null)return;p=+bookParam;}
     else{
     targetP=Math.min(1,Math.max(0,(scrollY-top)/span))*L;
@@ -816,22 +864,24 @@ if($("#waveText"))$("#waveText").textContent=DATA.bar.map(c=>c.category).join(" 
     const shift=p<1?-25*(1-p):p>L-1?25*(p-(L-1)):0;
     bk.style.transform=`translateX(${shift}%)`;
   }
-  function frame(){paint();requestAnimationFrame(frame);}
-  addEventListener("resize",measure);measure();setTimeout(measure,500);requestAnimationFrame(frame);
+  function frame(){paint();if(++ticks%30===0)watchdog();requestAnimationFrame(frame);}
+  addEventListener("resize",measure);measure();
+  if(!mq.matches&&!snap&&!canPin())setFlat();
+  setTimeout(measure,500);requestAnimationFrame(frame);
   /* chips */
   const chips=$("#bookChips");
   const firstLeaf={};
   let leafIdx=1;
-  DATA.food.forEach(c=>{firstLeaf[c.category]=leafIdx;leafIdx+=Math.ceil(c.items.length/20);});
+  foods.forEach(c=>{firstLeaf[c.category]=leafIdx;leafIdx+=Math.ceil(c.items.length/20);});
 
-  chips.innerHTML=DATA.food.map(c=>`<button data-c="${c.category}">${c.category}</button>`).join("");
+  chips.innerHTML=foods.map(c=>`<button data-c="${c.category}">${c.category}</button>`).join("");
   chips.addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b)return;
     chips.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
     goToLeaf(firstLeaf[b.dataset.c]);
   });
   function goToLeaf(i){
-    if(mq.matches||snap){const el=leafEls[Math.min(i,L-1)];el&&el.scrollIntoView({behavior:"smooth"});return;}
+    if(mq.matches||snap||flat){const el=leafEls[Math.min(i,L-1)];el&&el.scrollIntoView({behavior:"smooth"});return;}
     const y=top+(i/L)*span;
     scrollTo({top:y,behavior:"smooth"});
   }
